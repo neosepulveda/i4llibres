@@ -119,7 +119,7 @@ note: "More information"
 The translated notice body.
 ```
 
-If the original includes an event, translate `event.title`, `event.location`, and `event.description`. If it includes images, provide an `images` list containing translated `title` and `alt` values in the same order. Do not duplicate dates, times, categories, ordering, or attachment paths in translations: these come from the Catalan original.
+If the original includes an event, translate `event.title`, `event.location`, and `event.description`, and likewise each of its `moreEvents`. If it includes images, provide an `images` list containing translated `title` and `alt` values in the same order. Do not duplicate dates, times, categories, ordering, or attachment paths in translations: these come from the Catalan original.
 
 The build fails if a notice is missing a Spanish or English translation, event text, or matching image text. Review all versions before publishing; translations are not generated at runtime.
 
@@ -147,6 +147,22 @@ event:
   location: "Escola La Mar Bella"
   description: "Dia festiu. No hi ha classe."
 ```
+
+### Several dates from one notice
+
+When one notice brings several key dates, such as a programme of Christmas activities, keep the main one as `event` (it sets the card’s stamp) and list the rest under `moreEvents`. Each needs an `id` and a `title`; it gets its own row on the dates page, linking to the same card, and its own calendar file at `calendar/<notice>/<id>.ics`. The card’s calendar tab then lists every date in date order, each under its title with its day named.
+
+```yaml
+moreEvents:
+  - id: concert-infantil
+    title: "Concert de Nadal d’infantil"
+    start: "2026-12-18T09:30:00+01:00"
+    end: "2026-12-18T10:15:00+01:00"
+    location: "Plaça de Sant Bernat Calvó, Barcelona"
+    description: "Concert de Nadal dels infants d’educació infantil."
+```
+
+Translations list `moreEvents` in the same order, each with `title`, `location` and `description`.
 
 Upcoming dates are the first page of the book, under the cover, and separate from notice filters. Dates that do not fit on the page wait behind “Show N more dates”; with none left, the page says there are no dates coming up. With JavaScript, ended events disappear when the page opens, every minute, and when returning to the tab. All-day expiry follows Barcelona time. Each date links to its notice card, where the details and calendar downloads live; with JavaScript the card opens automatically. Without JavaScript, the link still jumps to the card. The original notice stays until manually removed.
 

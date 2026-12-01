@@ -231,10 +231,10 @@ test('dates that do not fit wait behind a link, and the open book grows to show 
  await page.clock.install({time:new Date('2026-09-26T10:00:00Z')});
  await page.setViewportSize({width:390,height:844});
  await page.goto('http://127.0.0.1:4323');
- // Six more dates than the fixtures have, so the page overflows the cover.
+ // Five more dates than the fixtures' three, so the page overflows the cover.
  await page.evaluate(()=>{
   const list=document.querySelector('.upcoming-list')!;
-  for(let index=0;index<6;index++) list.append(list.lastElementChild!.cloneNode(true));
+  for(let index=0;index<5;index++) list.append(list.lastElementChild!.cloneNode(true));
   document.getElementById('dates')!.dispatchEvent(new Event('dates-change'));
  });
  const more=page.locator('.more-dates');
@@ -272,7 +272,7 @@ test('with reduced motion the cover and every date simply sit on the page',async
  // Autumn leaves already lie on the sand, and none are laid on the table.
  expect(await page.locator('.cover .falling-leaf').evaluateAll(leaves=>leaves.map(leaf=>getComputedStyle(leaf).opacity))).toEqual(Array(6).fill('1'));
  await expect(page.locator('.table-leaf').first()).toBeHidden();
- await expect(page.locator('.upcoming-event:visible')).toHaveCount(2);
+ await expect(page.locator('.upcoming-event:visible')).toHaveCount(3);
  const cover=(await page.locator('.cover').boundingBox())!, dates=(await page.locator('#dates').boundingBox())!;
  expect(dates.y).toBeGreaterThan(cover.y+cover.height);
  await page.locator('.upcoming-event').first().click();
@@ -348,6 +348,34 @@ test('calendar controls are opt-in and provide a real downloadable event',async(
  expect((await download).suggestedFilename()).toBe('class.ics');
  const response=await page.request.get('http://127.0.0.1:4323/calendar/class.ics');
  expect(response.ok()).toBe(true);expect(await response.text()).toContain('DTEND:20261005T160000Z');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test('a notice with several dates gives each its own row and calendar entry',async({page})=>{
+ await page.clock.install({time:new Date('2026-09-26T10:00:00Z')});
+ await page.setViewportSize({width:320,height:640});
+ await page.goto('http://127.0.0.1:4323');
+ // Both of the school notice's dates are on the dates page and lead to its card.
+ const rows=page.locator('.upcoming-event[href="#avis-school"]');
+ await expect(rows).toHaveCount(2);
+ await expect(rows.last().locator('.upcoming-title')).toHaveText('Segon dia de prova');
+ await openBook(page);
+ await rows.last().click();
+ await expect(page.locator('#avis-school')).toBeInViewport();
+ const card=page.locator('#avis-school');
+ await card.locator('.calendar-actions summary').click();
+ const dates=card.locator('.calendar-date');
+ await expect(dates).toHaveCount(2);
+ await expect(dates.locator('h4')).toHaveText(['Festiu de prova','Segon dia de prova']);
+ await expect(dates.last().locator('p')).toHaveText('Tot el dia, dimarts 20 d’octubre');
+ const google=dates.last().getByRole('link',{name:/Google Calendar/});
+ expect(new URL((await google.getAttribute('href'))!).searchParams.get('dates')).toBe('20261020/20261021');
+ for(const link of await dates.getByRole('link').all()) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+ const download=page.waitForEvent('download');
+ await dates.last().getByRole('link',{name:/Apple Calendar, Outlook/}).click();
+ expect((await download).suggestedFilename()).toBe('school-segon-dia.ics');
+ const response=await page.request.get('http://127.0.0.1:4323/calendar/school/segon-dia.ics');
+ expect(await response.text()).toContain('DTSTART;VALUE=DATE:20261020');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
@@ -489,13 +517,13 @@ for (const width of [320,390]) {
   await page.setViewportSize({width,height:844});
   await page.goto('http://127.0.0.1:4323');
   const rows=page.locator('.upcoming-event:visible');
-  await expect(rows).toHaveCount(2);
+  await expect(rows).toHaveCount(3);
   await expect(rows.first().locator('.date-leaf b')).toHaveText('OCT');
   await expect(rows.first().locator('.date-leaf > span')).toHaveText('5');
   await expect(rows.first().locator('.upcoming-when')).toHaveText('5 d’octubre, dilluns, 17:00–18:00 h');
   await expect(rows.first().locator('.upcoming-title')).toHaveText('Avís de classe de prova');
   await page.getByRole('button',{name:'Menjador',exact:true}).click();
-  await expect(rows).toHaveCount(2);
+  await expect(rows).toHaveCount(3);
   await openBook(page);
   await rows.first().click();
   const card=page.locator('#avis-class');
@@ -513,7 +541,7 @@ for (const width of [320,390]) {
   const school=page.locator('#avis-school');
   await expect(school.locator('.stamp')).toHaveText('dl 12 oct, tot el dia');
   await school.locator('.calendar-actions summary').click();
-  const holiday=await school.getByRole('link',{name:'Google Calendar'}).getAttribute('href');
+  const holiday=await school.getByRole('link',{name:'Google Calendar'}).first().getAttribute('href');
   expect(new URL(holiday!).searchParams.get('dates')).toBe('20261012/20261013');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await page.getByRole('button',{name:/Activa el mode/}).click();
@@ -530,11 +558,16 @@ test('tabbing into the dates opens the book',async({page})=>{
 test('past dates expire in Barcelona time, including all-day holidays',async({page})=>{
  await page.clock.install({time:new Date('2026-10-05T16:00:00Z')});
  await page.goto('http://127.0.0.1:4323');
- await expect(page.locator('.upcoming-event:visible')).toHaveCount(1);
+ await expect(page.locator('.upcoming-event:visible')).toHaveCount(2);
  await page.clock.setSystemTime(new Date('2026-10-12T21:59:00Z'));
  await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
- await expect(page.locator('.upcoming-event:visible')).toHaveCount(1);
+ await expect(page.locator('.upcoming-event:visible')).toHaveCount(2);
  await page.clock.setSystemTime(new Date('2026-10-12T22:00:00Z'));
+ await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+ // The school notice's second date stays after its first has gone.
+ await expect(page.locator('.upcoming-event:visible')).toHaveCount(1);
+ await expect(page.locator('.upcoming-event:visible .upcoming-title')).toHaveText('Segon dia de prova');
+ await page.clock.setSystemTime(new Date('2026-10-20T22:00:00Z'));
  await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
  await expect(page.locator('.upcoming-event:visible')).toHaveCount(0);
  await expect(page.getByText('Ara mateix no hi ha cap data a la vista.')).toBeVisible();

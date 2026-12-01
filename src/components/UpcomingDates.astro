@@ -2,17 +2,19 @@
 import type { CollectionEntry } from 'astro:content';
 import { leaf, fullDate, dayAndTime, menusLabel } from '../lib/date-labels';
 import { messages, type Language } from '../lib/i18n';
+import { noticeEvents } from '../lib/notice-events';
 interface Props { notices: CollectionEntry<'notices'>[]; menuMonths: string[]; language: Language }
 const { notices, menuMonths, language } = Astro.props;
 const t = messages[language];
-const events = notices.filter(notice => notice.data.event).sort((a,b) => a.data.event!.start.localeCompare(b.data.event!.start));
+// A notice with several key dates has a row for each, all leading to its card.
+const events = notices.flatMap(notice => noticeEvents(notice).map(({ event }) => ({ notice, event })))
+  .sort((a,b) => a.event.start.localeCompare(b.event.start));
 ---
 <div class="sheet paper upcoming" id="dates">
   <span class="bookmark" aria-hidden="true"></span>
   <h2 id="upcoming-title">{t.upcoming}</h2>
   {events.length > 0 && <div class="upcoming-list" id="upcoming-list">
-    {events.map(({id,data}) => {
-      const event = data.event!;
+    {events.map(({ notice:{ id, data }, event }) => {
       const { month, day } = leaf(event, language);
       return <a class={`upcoming-event ${data.category}`} href={`#avis-${id}`} data-end={event.end} data-all-day={String(!!event.allDay)}>
         <span class="date-leaf" aria-hidden="true"><b>{month}</b><span>{day}</span></span>

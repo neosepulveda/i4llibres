@@ -29,6 +29,15 @@ test('card stamps and calendar notes read naturally in each language',()=>{
  assert.equal(ticketLabel(holiday,'en'),'All day, Monday 12 October');
 });
 
+// A card with several dates lists them together, so a timed one names its day as well as its hours.
+test('a card with several dates names the day of each',()=>{
+ assert.equal(ticketLabel(meeting,'ca',{dated:true}),'17:00–18:00 h, dilluns 5 d’octubre, hora de Barcelona');
+ assert.equal(ticketLabel(meeting,'es',{dated:true}),'17:00–18:00 h, lunes 5 de octubre, hora de Barcelona');
+ assert.equal(ticketLabel(meeting,'en',{dated:true}),'17:00–18:00, Monday 5 October, Barcelona time');
+ // An all-day date already names its day.
+ assert.equal(ticketLabel(holiday,'en',{dated:true}),ticketLabel(holiday,'en'));
+});
+
 // The end of an all-day event is the day after its last, so 7 and 8 December end on the 9th.
 test('an all-day event over several days names its first and last day',()=>{
  const closure={allDay:true,start:'2026-12-07',end:'2026-12-09',location:'Escola',description:'Sense escola'};

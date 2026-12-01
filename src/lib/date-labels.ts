@@ -55,10 +55,12 @@ export function monthName(month: string, language: Language) {
   const name = format(`${month}-15`, language, { month:'long' });
   return name[0].toLocaleUpperCase(language) + name.slice(1);
 }
-/** "Tot el dia, dimarts 20 d’octubre" or "17:00–18:00 h, hora de Barcelona": below the calendar buttons. */
-export function ticketLabel(event: CalendarEvent, language: Language) {
+/** "Tot el dia, dimarts 20 d’octubre" or "17:00–18:00 h, hora de Barcelona": below the calendar buttons.
+ * On a card with several dates the stamp names only one of them, so `dated` names a timed event's
+ * day too: "17:00–18:00 h, dilluns 5 d’octubre, hora de Barcelona". */
+export function ticketLabel(event: CalendarEvent, language: Language, { dated = false } = {}) {
   const t = messages[language];
-  if (!event.allDay) return `${eventTimeLabel(event, language)}, ${t.barcelona}`;
+  if (!event.allDay) return [eventTimeLabel(event, language), ...(dated ? [`${weekday(event.start, language)} ${fullDate(event.start, language)}`] : []), t.barcelona].join(', ');
   const last = lastDay(event);
   if (!last) return `${t.allDay}, ${weekday(event.start, language)} ${fullDate(event.start, language)}`;
   const first = sameMonth(event.start, last) ? format(event.start, language, { day:'numeric' }) : fullDate(event.start, language);

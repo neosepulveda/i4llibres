@@ -6,6 +6,10 @@ event:
   title: "Test holiday"
   location: "School"
   description: "No classes"
+moreEvents:
+  - title: "Second test day"
+    location: "School"
+    description: "Another day from the same notice"
 images:
   - title: "Timetable list"
     alt: "Timetable in Catalan"

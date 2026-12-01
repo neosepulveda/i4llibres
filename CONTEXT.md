@@ -32,6 +32,7 @@ Daily/weekly recaps, a CMS approval queue, authentication, and automatic transla
 - Notice categories are class, whole school, school meals, and AFA (the family association). Calendar dates use the relevant audience category; event metadata controls the upcoming-dates list and calendar exports.
 - Public holidays are named “Dia festiu”, “Día festivo”, and “Public holiday”. School closure days are not necessarily public holidays; use the wording appropriate to the source.
 - Calendar export is opt-in through event metadata. Do not infer event durations or add exports to every dated announcement.
+- A notice that brings several key dates, such as a school programme, keeps its main one as `event`, which sets the card’s stamp, and the rest as `moreEvents`. Each date has its own row on the dates page, all linking to the one card, and its own calendar file and UID, `calendar/<notice>/<id>.ics`; the main one keeps the notice’s id so files already imported still match. The card’s calendar tab lists them in date order, each under its title and naming its day, since the stamp names only one.
 - The AFA cancellation reminder marks the final day to cancel activities for the following month, not the whole application window. Use a one-day all-day event and state the exact cutoff in its description.
 - External web links open in a new tab with `noopener noreferrer`. Downloads stay direct downloads.
 - Download names are lowercase ASCII words joined by hyphens, topic first, with the school year when the document is yearly (`menjador-pla-funcionament-2026-2027.pdf`). The schema rejects anything else. Menu pictures are named by kind or menu and month (`menjador-sense-gluten-2026-09.jpg`) and resized to 1600 px wide, which keeps them readable when zoomed at under 300 kB each; a sheet of several pages stays a PDF under the same kind of name.
@@ -98,6 +99,7 @@ Build output is deterministic given source files, configuration, and build time.
 | `src/components/UpcomingDates.astro` | The dates page: calendar leaves linking to notice cards, empty state, client-side expiry, the school calendar and menus links, travel to a card. |
 | `src/lib/date-labels.ts` | Leaf, stamp and calendar-ticket labels in Barcelona time for each language. |
 | `src/components/CalendarLinks.astro` | Shared Google Calendar and download actions. |
+| `src/lib/notice-events.ts` | A notice’s key dates, `event` and `moreEvents`, in date order, with the id each calendar file uses. |
 | `src/lib/calendar.ts` | Calendar URL/file generation, time labels, stable event UIDs, escaping and UTF-8 line folding. |
 | `src/pages/calendar/[...id].ics.ts` | Catalan event downloads. |
 | `src/pages/[lang]/calendar/[...id].ics.ts` | Translated event downloads. |
@@ -113,7 +115,7 @@ For a new notice, add the Catalan file and both translated Markdown files with t
 
 Original data owns category, order, dates, event timing, and image and file paths. Translations own title, summary, details label, body, event text, image captions/alt text, and file titles. The translation merger rejects missing translations, mismatched event presence, and mismatched image or file counts. Adding an event, image or file therefore requires updating both translations too.
 
-Notice order is `order`, then optional `date`, then ID. A notice date is descriptive only. Event metadata drives the upcoming list and exports. The event list currently sorts by its ISO start string; preserve chronological order when introducing events with different offsets.
+Notice order is `order`, then optional `date`, then ID. A notice date is descriptive only. Event metadata (`event` and `moreEvents`) drives the upcoming list and exports. The event list currently sorts by its ISO start string; preserve chronological order when introducing events with different offsets.
 
 For timed events, retain explicit offsets and display Barcelona time. All-day events use date-only start/end with an exclusive end. Keep the same event UID across languages. Exports are individual calendar entries, not a live subscription. Do not promise imported entries will automatically update or deduplicate in every calendar app.
 

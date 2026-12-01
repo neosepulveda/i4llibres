@@ -11,6 +11,14 @@ event:
   end: "2026-10-13"
   location: "Escola"
   description: "Dia sense classe"
+moreEvents:
+  - id: segon-dia
+    allDay: true
+    title: "Segon dia de prova"
+    start: "2026-10-20"
+    end: "2026-10-21"
+    location: "Escola"
+    description: "Un altre dia del mateix avís"
 images:
   - src: "/downloads/activitats-i4b-llista.jpg"
     title: "Horari en llista"

@@ -5,6 +5,7 @@ import NoticeFiles from './NoticeFiles.astro';
 import NoticeImages from './NoticeImages.astro';
 import Scene from './Scene.astro';
 import { stampLabel, shortDate } from '../lib/date-labels';
+import { noticeEvents } from '../lib/notice-events';
 import { messages, type Language } from '../lib/i18n';
 interface Props { notice: CollectionEntry<'notices'>; content: CollectionEntry<'notices'> | CollectionEntry<'translations'>; language: Language }
 const { notice, content, language } = Astro.props;
@@ -13,6 +14,7 @@ const { Content } = await render(content);
 const { title, description, category, date, note, event, images, files, scene, expanded } = notice.data;
 // The stamp repeats the date row from the dates page: short weekday, day, month, then the time.
 const stamp = event ? { datetime:event.start, label:stampLabel(event, language) } : date && { datetime:date, label:shortDate(date, language) };
+const dates = noticeEvents(notice);
 ---
 <article class={`notice ${category}`} id={`avis-${notice.id}`} data-category={category}>
   <div class="notice-scene paper"><Scene name={scene} language={language} event={event} /></div>
@@ -24,7 +26,10 @@ const stamp = event ? { datetime:event.start, label:stampLabel(event, language) 
     {expanded ? <div class="notice-body open"><Content /><NoticeImages images={images} language={language} /></div>
       : <details class="tab"><summary><span>{note || t.more}</span><span class="tab-mark" aria-hidden="true"></span></summary><div class="notice-body"><Content /><NoticeImages images={images} language={language} /></div></details>}
     <NoticeFiles files={files} language={language} />
-    {event && <details class="tab calendar-actions"><summary><span>{t.add}</span><span class="tab-mark" aria-hidden="true"></span></summary><CalendarLinks id={notice.id} title={title} event={event} language={language} /></details>}
+    {dates.length > 0 && <details class="tab calendar-actions"><summary><span>{t.add}</span><span class="tab-mark" aria-hidden="true"></span></summary>
+      {dates.length === 1 ? <CalendarLinks id={dates[0].id} title={title} event={dates[0].event} language={language} />
+        : dates.map(date => <section class="calendar-date"><CalendarLinks id={date.id} title={title} event={date.event} language={language} dated /></section>)}
+    </details>}
     <div class="notice-share">
       <a class="copy-notice-link" href={`#avis-${notice.id}`} data-copy={t.copyLink} data-copied={t.linkCopied} data-manual={t.copyManually}>
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m8 12 4-4M7 13l-1 1a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m0 1 1-1a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4 0"/></svg>
