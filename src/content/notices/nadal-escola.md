@@ -17,6 +17,55 @@ event:
   end: "2026-12-16"
   location: "Escola La Mar Bella"
   description: "Tota la comunitat educativa va a l’escola amb un jersei de temàtica nadalenca. El programa també posa aquell dia la recollida d’aliments per a la Parròquia Sagrat Cor, amb les caixes a l’entrada de l’escola."
+moreEvents:
+  - id: paneres
+    allDay: true
+    title: "Últim dia per portar productes per a les paneres de 6è"
+    start: "2026-12-10"
+    end: "2026-12-11"
+    location: "Escola La Mar Bella"
+    description: "Porteu els productes per a les paneres de Nadal de 6è a la Inma, la conserge. Es poden portar des del 30 de novembre."
+  - id: ulls
+    allDay: true
+    title: "Ulls als arbres del voltant de l’escola"
+    start: "2026-12-11"
+    end: "2026-12-12"
+    location: "Escola La Mar Bella"
+    description: "Estigueu atents als arbres del voltant de l’escola, per si hi apareixen ulls. Si en veieu, aviseu l’escola de seguida: s’haurà de posar en contacte amb l’Oncle Buscall."
+  - id: oncle-buscall
+    allDay: true
+    title: "Arriba l’Oncle Buscall amb els tions"
+    start: "2026-12-14"
+    end: "2026-12-15"
+    location: "Escola La Mar Bella"
+    description: "L’Oncle Buscall, que guarda els tions durant tot l’any, visita l’escola amb la seva colla, el Colgafocs, l’Heura i la Bastona, repartint tions. També hi ha manualitats en tallers internivells i el primer sorteig de les paneres de 6è."
+  - id: patge-reial
+    allDay: true
+    title: "Visita del Patge Reial a infantil"
+    start: "2026-12-17"
+    end: "2026-12-18"
+    location: "Escola La Mar Bella"
+    description: "Els infants d’educació infantil i de cicle inicial reben la visita del Patge Reial."
+  - id: concert-infantil
+    title: "Concert de Nadal d’infantil"
+    start: "2026-12-18T09:30:00+01:00"
+    end: "2026-12-18T10:15:00+01:00"
+    location: "Plaça de Sant Bernat Calvó, Barcelona"
+    description: "Concert de Nadal dels infants d’educació infantil. La infografia no indica l’hora d’acabada: el calendari el reserva fins a les 10.15 h, quan comença el concert de 1r i 2n a Can Saladrigas."
+  - id: tio
+    allDay: true
+    title: "Fer cagar el tió i jornada intensiva"
+    start: "2026-12-21"
+    end: "2026-12-22"
+    location: "Escola La Mar Bella"
+    description: "Els infants d’educació infantil i de cicle inicial fan cagar el tió, que abans hauran alimentat. És jornada intensiva: l’acollida de 15.30 a 16.30 h la gestiona Biosca."
+  - id: joguina-reis
+    allDay: true
+    title: "Joguina de Reis a l’escola"
+    start: "2027-01-08"
+    end: "2027-01-09"
+    location: "Escola La Mar Bella"
+    description: "El primer dia de classe després de les vacances, els infants poden portar una joguina de Reis per compartir amb els companys."
 ---
 L’escola ha enviat el programa de Nadal al correu **«NADAL A L'ESCOLA LA MAR BELLA»**, del **27 de novembre**. La infografia és a sota; aquí teniu el que afecta els Llibres.
 

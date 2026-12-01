@@ -9,6 +9,28 @@ event:
   title: "Jumper’s Day: jersey navideño en la escuela"
   location: "Escola La Mar Bella"
   description: "Toda la comunidad educativa va a la escuela con un jersey de temática navideña. El programa también pone ese día la recogida de alimentos para la Parroquia Sagrat Cor, con las cajas en la entrada de la escuela."
+moreEvents:
+  - title: "Último día para llevar productos para las cestas de 6.º"
+    location: "Escola La Mar Bella"
+    description: "Llevad los productos para las cestas de Navidad de 6.º a Inma, la conserje. Se pueden llevar desde el 30 de noviembre."
+  - title: "Ojos en los árboles de alrededor de la escuela"
+    location: "Escola La Mar Bella"
+    description: "Estad atentos a los árboles de alrededor de la escuela, por si aparecen ojos. Si los veis, avisad enseguida a la escuela: tendrá que ponerse en contacto con el Oncle Buscall."
+  - title: "Llega el Oncle Buscall con los tiós"
+    location: "Escola La Mar Bella"
+    description: "El Oncle Buscall, que guarda los tiós durante todo el año, visita la escuela con su cuadrilla, el Colgafocs, l’Heura y la Bastona, repartiendo tiós. También hay manualidades en talleres internivel y el primer sorteo de las cestas de 6.º."
+  - title: "Visita del Paje Real a infantil"
+    location: "Escola La Mar Bella"
+    description: "Los niños de educación infantil y de ciclo inicial reciben la visita del Paje Real."
+  - title: "Concierto de Navidad de infantil"
+    location: "Plaça de Sant Bernat Calvó, Barcelona"
+    description: "Concierto de Navidad de los niños de educación infantil. La infografía no indica la hora de acabar: el calendario lo reserva hasta las 10:15, cuando empieza el concierto de 1.º y 2.º en Can Saladrigas."
+  - title: "Hacer cagar el tió y jornada intensiva"
+    location: "Escola La Mar Bella"
+    description: "Los niños de educación infantil y de ciclo inicial hacen cagar el tió, el tronco de Navidad que habrán alimentado antes. Es jornada intensiva: la acogida de 15:30 a 16:30 la gestiona Biosca."
+  - title: "Juguete de Reyes en la escuela"
+    location: "Escola La Mar Bella"
+    description: "El primer día de clase después de las vacaciones, los niños pueden llevar un juguete de Reyes para compartir con sus compañeros."
 ---
 La escuela ha enviado el programa de Navidad en el correo **«NADAL A L'ESCOLA LA MAR BELLA»**, del **27 de noviembre**. La infografía está debajo; aquí tenéis lo que afecta a Els Llibres.
 

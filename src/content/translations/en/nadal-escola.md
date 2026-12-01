@@ -9,6 +9,28 @@ event:
   title: "Jumper’s Day: Christmas jumpers at school"
   location: "Escola La Mar Bella"
   description: "The whole school community comes in a Christmas jumper. The programme also puts the food collection for the Sagrat Cor parish on that day, with boxes at the school entrance."
+moreEvents:
+  - title: "Last day to bring products for the sixth-grade hampers"
+    location: "Escola La Mar Bella"
+    description: "Bring products for the sixth grade’s Christmas hampers to Inma, the caretaker. You can bring them from 30 November."
+  - title: "Eyes in the trees around the school"
+    location: "Escola La Mar Bella"
+    description: "Keep an eye on the trees around the school in case eyes appear. If you see some, tell the school straight away: it will need to get in touch with Oncle Buscall."
+  - title: "Oncle Buscall arrives with the tions"
+    location: "Escola La Mar Bella"
+    description: "Oncle Buscall, who looks after the tions, the Christmas logs, all year round, visits the school with his crew, Colgafocs, l’Heura and la Bastona, handing them out. There are also craft workshops mixing year groups and the first draw for the sixth-grade hampers."
+  - title: "The Patge Reial visits the infant classes"
+    location: "Escola La Mar Bella"
+    description: "The infant and first-cycle children get a visit from the Patge Reial, the Three Kings’ royal page."
+  - title: "The infant classes’ Christmas concert"
+    location: "Plaça de Sant Bernat Calvó, Barcelona"
+    description: "Christmas concert by the infant classes. The infographic does not give an end time: the calendar holds it until 10:15, when the first and second grades’ concert starts at Can Saladrigas."
+  - title: "The Tió and a shorter school day"
+    location: "Escola La Mar Bella"
+    description: "The infant and first-cycle children make the Tió poop presents, after feeding it in the days before. It is a shorter school day: Biosca runs the childcare from 15:30 to 16:30."
+  - title: "Three Kings toy at school"
+    location: "Escola La Mar Bella"
+    description: "On the first day of class after the holidays, the children can bring a toy from the Three Kings to share with their classmates."
 ---
 The school has sent its Christmas programme in the email **“NADAL A L'ESCOLA LA MAR BELLA”**, of **27 November**. The infographic is below; here is what concerns the Llibres.
 

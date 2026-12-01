@@ -292,6 +292,50 @@ test('the school Christmas notice gives the hamper products window, Jumper’s D
  assert.ok(existsSync('dist/downloads/nadal-escola-programa-2026.jpg'));
 });
 
+// The infographic's days for the Llibres are key dates of their own. Each has a row on the dates
+// page linking to the one card, and its own calendar file; Jumper's Day stays the card's date.
+test('the school Christmas notice puts each of the infographic’s days for the Llibres on the dates page',()=>{
+ const dates=[
+  ['paneres','2026-12-10','2026-12-11','Últim dia per portar productes per a les paneres de 6è','Último día para llevar productos para las cestas de 6.º','Last day to bring products for the sixth-grade hampers'],
+  ['ulls','2026-12-11','2026-12-12','Ulls als arbres del voltant de l’escola','Ojos en los árboles de alrededor de la escuela','Eyes in the trees around the school'],
+  ['oncle-buscall','2026-12-14','2026-12-15','Arriba l’Oncle Buscall amb els tions','Llega el Oncle Buscall con los tiós','Oncle Buscall arrives with the tions'],
+  ['','2026-12-15','2026-12-16','Jumper’s Day: jersei nadalenc a l’escola','Jumper’s Day: jersey navideño en la escuela','Jumper’s Day: Christmas jumpers at school'],
+  ['patge-reial','2026-12-17','2026-12-18','Visita del Patge Reial a infantil','Visita del Paje Real a infantil','The Patge Reial visits the infant classes'],
+  ['concert-infantil','2026-12-18T09:30:00+01:00','2026-12-18T10:15:00+01:00','Concert de Nadal d’infantil','Concierto de Navidad de infantil','The infant classes’ Christmas concert'],
+  ['tio','2026-12-21','2026-12-22','Fer cagar el tió i jornada intensiva','Hacer cagar el tió y jornada intensiva','The Tió and a shorter school day'],
+  ['joguina-reis','2027-01-08','2027-01-09','Joguina de Reis a l’escola','Juguete de Reyes en la escuela','Three Kings toy at school'],
+ ];
+ const uids=new Map();
+ for(const [path,column,concert] of [
+  ['',3,'09:30–10:15 h, divendres 18 de desembre, hora de Barcelona'],
+  ['es/',4,'09:30–10:15 h, viernes 18 de diciembre, hora de Barcelona'],
+  ['en/',5,'09:30–10:15, Friday 18 December, Barcelona time'],
+ ]){
+  const html=readFileSync(`dist/${path}index.html`,'utf8');
+  const rows=Array.from(html.matchAll(/<a class="upcoming-event escola" href="#avis-nadal-escola" data-end="([^"]+)"[\s\S]*?<\/a>/g));
+  assert.deepEqual(rows.map(([,end])=>end),dates.map(date=>date[2]),path);
+  rows.forEach(([row],index)=>assert.ok(row.includes(`<span class="upcoming-title">${dates[index][column]}</span>`),`${path}${dates[index][0]}`));
+  const card=html.match(/<article class="notice escola" id="avis-nadal-escola"[\s\S]*?<\/article>/)[0];
+  assert.match(card,/<p class="stamp"><time datetime="2026-12-15">/,path);
+  // The card's calendar tab lists every date under its own title, each naming its day.
+  const blocks=Array.from(card.matchAll(/<section class="calendar-date">([\s\S]*?)<\/section>/g),([,block])=>block);
+  assert.equal(blocks.length,dates.length,path);
+  blocks.forEach((block,index)=>assert.ok(block.includes(`<h4>${dates[index][column]}</h4>`),`${path}${index}`));
+  assert.ok(blocks[5].includes(`<p>${concert}</p>`),path);
+  for(const [id,start,,...titles] of dates){
+   const file=id ? `nadal-escola/${id}` : 'nadal-escola';
+   const ics=readFileSync(`dist/${path}calendar/${file}.ics`,'utf8').replace(/\r\n /g,'');
+   assert.ok(ics.includes(start.length===10 ? `DTSTART;VALUE=DATE:${start.replace(/-/g,'')}` : 'DTSTART:20261218T083000Z'),`${path}${file}`);
+   assert.ok(ics.includes(`SUMMARY:${titles[column-3]}`),`${path}${file}`);
+   assert.ok(card.includes(`calendar/${file}.ics" download="${file.replace('/','-')}.ics"`),`${path}${file}`);
+   const uid=ics.match(/UID:(.*)/)[1];
+   assert.equal(uids.get(file) ?? uid,uid,`${path}${file} keeps its UID in every language`);
+   uids.set(file,uid);
+  }
+ }
+ assert.equal(new Set(uids.values()).size,dates.length);
+});
+
 // The AFA's two emails of 16 November: the posters give the dates, but neither says how to sign up.
 test('the AFA Christmas volunteers notice gives the charity hot chocolate a one-hour calendar slot and lists the Oncle Buscall dates',()=>{
  for(const [path,title,slot,leaf,when,where,sign] of [
