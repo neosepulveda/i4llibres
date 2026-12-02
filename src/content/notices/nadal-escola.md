@@ -86,6 +86,6 @@ L’escola ha enviat el programa de Nadal al correu **«NADAL A L'ESCOLA LA MAR 
 
 **Les paneres de 6è**
 
-Com cada any, l’escola **rifa dues paneres de Nadal**. Els alumnes de sisè venen els números a la **sortida de la tarda, a les 16.30 h**, des del 27 de novembre. El que recaptin anirà a la festa de comiat que faran a final de curs.
+Com cada any, l’AFA **rifa dues paneres de Nadal**, fetes amb els productes que porten les famílies de tota l’escola. Els alumnes de sisè venen els números a la **sortida de la tarda, a les 16.30 h**, des del 27 de novembre, i qualsevol família en pot comprar. El que recaptin anirà a la festa de comiat que faran a final de curs. Les paneres estan exposades a l’escola.
 
-Els **sortejos són el dilluns 14 i el dimarts 15 de desembre**. Si el divendres 18 de desembre a les 16.30 h no ha aparegut ningú amb un número guanyador, el premi passa als números posteriors més propers, segons la combinació de l’ONCE, que es presentin a l’escola fins al **21 de desembre a les 16.30 h**.
+Els **sortejos són el dilluns 14 i el dimarts 15 de desembre**. Guanya la papereta que coincideix amb les **tres últimes xifres del número premiat de l’ONCE** d’aquell dia: el del dilluns per a la primera panera i el del dimarts per a la segona. Les paperetes esquinçades o esmenades no valen. Si el divendres 18 de desembre a les 16.30 h no ha aparegut ningú amb un número guanyador, el premi passa als números posteriors més propers, segons la combinació de l’ONCE, que es presentin a l’escola fins al **21 de desembre a les 16.30 h**.

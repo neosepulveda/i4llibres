@@ -51,6 +51,6 @@ La escuela ha enviado el programa de Navidad en el correo **«NADAL A L'ESCOLA L
 
 **Las cestas de 6.º**
 
-Como cada año, la escuela **sortea dos cestas de Navidad**. Los alumnos de sexto venden los números a la **salida de la tarde, a las 16:30**, desde el 27 de noviembre. Lo que recauden irá a la fiesta de despedida que harán a final de curso.
+Como cada año, la AFA **sortea dos cestas de Navidad**, hechas con los productos que traen las familias de toda la escuela. Los alumnos de sexto venden los números a la **salida de la tarde, a las 16:30**, desde el 27 de noviembre, y cualquier familia puede comprarlos. Lo que recauden irá a la fiesta de despedida que harán a final de curso. Las cestas están expuestas en la escuela.
 
-Los **sorteos son el lunes 14 y el martes 15 de diciembre**. Si el viernes 18 de diciembre a las 16:30 no ha aparecido nadie con un número ganador, el premio pasa a los números posteriores más cercanos, según la combinación de la ONCE, que se presenten en la escuela hasta el **21 de diciembre a las 16:30**.
+Los **sorteos son el lunes 14 y el martes 15 de diciembre**. Gana la papeleta que coincide con las **tres últimas cifras del número premiado de la ONCE** de ese día: el del lunes para la primera cesta y el del martes para la segunda. Las papeletas rotas o enmendadas no valen. Si el viernes 18 de diciembre a las 16:30 no ha aparecido nadie con un número ganador, el premio pasa a los números posteriores más cercanos, según la combinación de la ONCE, que se presenten en la escuela hasta el **21 de diciembre a las 16:30**.

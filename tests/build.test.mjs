@@ -271,6 +271,9 @@ test('the school Christmas notice gives the hamper products window, Jumper’s D
   assert.ok(card.includes('NADAL A L’ESCOLA LA MAR BELLA'),path);
   assert.ok(card.includes(products),path);
   assert.ok(card.includes('Inma'),path);
+  // The AFA's rules of 1 December: it is the AFA's raffle, open to every family, won on the ONCE's last three digits.
+  const raffle={'':['l’AFA <strong>rifa dues paneres','<strong>tres últimes xifres del número premiat de l’ONCE</strong>'],'es/':['la AFA <strong>sortea dos cestas','<strong>tres últimas cifras del número premiado de la ONCE</strong>'],'en/':['the AFA is <strong>raffling two Christmas hampers','<strong>last three digits of that day’s winning ONCE number</strong>']}[path];
+  for(const line of raffle) assert.ok(card.includes(line),`${path}${line}`);
   assert.ok(card.includes(concert),path);
   // The infographic and the AFA's poster disagree on where the hot chocolate is; the notice says so.
   assert.ok(card.includes(place),path);

@@ -51,6 +51,6 @@ The school has sent its Christmas programme in the email **“NADAL A L'ESCOLA L
 
 **The sixth-grade hampers**
 
-As every year, the school is **raffling two Christmas hampers**. The sixth-grade pupils sell tickets at the **afternoon pick-up, at 16:30**, from 27 November. What they raise goes to the farewell celebration they will hold at the end of the year.
+As every year, the AFA is **raffling two Christmas hampers**, made from the products families across the whole school bring in. The sixth-grade pupils sell tickets at the **afternoon pick-up, at 16:30**, from 27 November, and any family can buy one. What they raise goes to the farewell celebration they will hold at the end of the year. The hampers are on show at the school.
 
-The **draws are on Monday 14 and Tuesday 15 December**. If nobody has come forward with a winning number by 16:30 on Friday 18 December, the prize passes to the next closest numbers after it, by the ONCE lottery’s combination, whose holders come to the school by **16:30 on 21 December**.
+The **draws are on Monday 14 and Tuesday 15 December**. The winning ticket is the one matching the **last three digits of that day’s winning ONCE number**: Monday’s for the first hamper and Tuesday’s for the second. Torn or altered tickets don’t count. If nobody has come forward with a winning number by 16:30 on Friday 18 December, the prize passes to the next closest numbers after it, by the ONCE lottery’s combination, whose holders come to the school by **16:30 on 21 December**.
