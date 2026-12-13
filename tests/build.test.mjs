@@ -135,7 +135,7 @@ test('every child in the line has two arms, reaching halfway to join hands',()=>
 // The board runs from what families have to do, nearest first, to reference and voluntary notices.
 // This follows the notices on the board today: re-sort it, and this list, when one arrives or goes.
 test('the notices run from what to do next to what is voluntary',()=>{
- const order=['proxim-dia-sense-escola','nadal-escola','voluntaris-nadal-afa','extraescolars-afa','acollida-desembre','festes-afa-sant-jordi','reunio-families-inscripcions','psicomotricitat-comenca','horari-llibres','reunio-menjador','club-catala-voluntaris','materials-infantil'];
+ const order=['proxim-dia-sense-escola','nadal-escola','voluntaris-nadal-afa','extraescolars-afa','acollida-desembre','festes-afa-sant-jordi','reunio-families-inscripcions','psicomotricitat-comenca','horari-llibres','reunio-menjador','club-catala-voluntaris'];
  for(const path of ['','es/','en/']){
   const html=readFileSync(`dist/${path}index.html`,'utf8');
   assert.deepEqual(Array.from(html.matchAll(/<article class="notice [a-z]+" id="avis-([a-z0-9-]+)"/g),([,id])=>id),order,path);
