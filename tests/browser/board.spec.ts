@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { season } from '../../src/lib/season';
 
 // The dates page sits under the cover until the book opens, so open it before using the dates.
 async function openBook(page: Page) {
@@ -137,6 +138,7 @@ test('near the end of the story the view closes in on the window where the monst
 });
 
 test('in autumn plane trees turn behind the school, and leaves fall during the story and settle on the sand',async({page})=>{
+ test.skip(season!=='autumn','the board is not dressed for autumn');
  await page.setViewportSize({width:390,height:844});
  await page.goto('http://127.0.0.1:4323');
  await expect(page.locator('html')).toHaveAttribute('data-season','autumn');
@@ -150,16 +152,52 @@ test('in autumn plane trees turn behind the school, and leaves fall during the s
  expect(await leaves.evaluateAll(elements=>elements.map(leaf=>[getComputedStyle(leaf).getPropertyValue('--fall-y').trim(),getComputedStyle(leaf).opacity].join(' ')))).toEqual(Array(6).fill('0 1'));
 });
 
-for (const colorScheme of ['light','dark'] as const) {
- test(`in autumn the book, in russet cloth, lies on an oak table among pressed leaves, and one tucked in slips out as the cover lifts ${colorScheme}`,async({page})=>{
+test('in winter the plane trees stand bare, a garland hangs on the school, and the Tió on the sand hops while the monster waves',async({page})=>{
+ test.skip(season!=='winter','the board is not dressed for winter');
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('http://127.0.0.1:4323');
+ await expect(page.locator('html')).toHaveAttribute('data-season','winter');
+ await expect(page.locator('.cover .bare-trees use')).toHaveCount(2);
+ await expect(page.locator('.cover .garland')).toHaveCount(1);
+ await expect(page.locator('.cover .scarf')).toHaveCount(1);
+ const scene=page.locator('.cover-scene'), tio=page.locator('.cover .tio-hop');
+ const lift=()=>tio.evaluate(hop=>getComputedStyle(hop).getPropertyValue('--story-y').trim());
+ const at=(time:number)=>scene.evaluate((svg,time)=>svg.getAnimations({subtree:true}).forEach(animation=>{animation.pause();animation.currentTime=time;}),time);
+ // Still while the monster peeks, up in the air as it waves, and still again as it hops to the door.
+ await at(1500);
+ expect(await lift()).toBe('0');
+ await at(2320);
+ expect(Number(await lift())).toBeLessThan(-1);
+ await at(3200);
+ expect(await lift()).toBe('0');
+ // It hurries along with the story, then sits whole inside the window, with nothing left moving.
+ await scene.evaluate(svg=>svg.getAnimations({subtree:true}).forEach(animation=>animation.play()));
+ await page.evaluate(()=>window.scrollTo(0,40));
+ await expect.poll(()=>scene.evaluate(svg=>svg.getAnimations({subtree:true}).length),{timeout:2500}).toBe(0);
+ expect(await lift()).toBe('0');
+ const box=(await tio.boundingBox())!, frame=(await page.locator('.cover-window').boundingBox())!;
+ expect(box.x).toBeGreaterThan(frame.x);
+ expect(box.x+box.width).toBeLessThanOrEqual(frame.x+frame.width);
+ expect(box.y+box.height).toBeLessThan(frame.y+frame.height);
+});
+
+// How each season dresses the table and the cloth, and what it lays on the table.
+const tables={
+ autumn:{title:'in autumn the book, in russet cloth, lies on an oak table among pressed leaves',table:['rgb(213, 184, 139)','rgb(29, 21, 15)'],grain:'feTurbulence',cloth:['rgb(138, 58, 31)','rgb(106, 44, 23)']},
+ winter:{title:'in winter the book, in fir-green cloth, lies on a wool blanket by holly, mandarins and a pine cone',table:['rgb(232, 224, 206)','rgb(21, 25, 34)'],grain:'ellipse',cloth:['rgb(44, 91, 67)','rgb(34, 71, 47)']},
+} as const;
+const dressed=season&&tables[season];
+if (dressed) for (const colorScheme of ['light','dark'] as const) {
+ test(`${dressed.title}, and one thing tucked in slips out as the cover lifts ${colorScheme}`,async({page})=>{
+  const night=colorScheme==='dark'?1:0;
   await page.setViewportSize({width:390,height:844});
   await page.emulateMedia({colorScheme});
   await page.goto('http://127.0.0.1:4323');
   const [table,grain]=await page.evaluate(()=>[getComputedStyle(document.body).backgroundColor,getComputedStyle(document.body).backgroundImage]);
-  expect(table).toBe(colorScheme==='light'?'rgb(213, 184, 139)':'rgb(29, 21, 15)');
-  expect(grain).toContain('feTurbulence');
-  expect(await page.locator('.cover .front').evaluate(front=>getComputedStyle(front).backgroundColor)).toBe(colorScheme==='light'?'rgb(138, 58, 31)':'rgb(106, 44, 23)');
-  // What is written on the table stays readable on the wood.
+  expect(table).toBe(dressed.table[night]);
+  expect(grain).toContain(dressed.grain);
+  expect(await page.locator('.cover .front').evaluate(front=>getComputedStyle(front).backgroundColor)).toBe(dressed.cloth[night]);
+  // What is written on the table stays readable on it.
   const luminance=(rgb:string)=>rgb.match(/[\d.]+/g)!.slice(0,3).map(Number).map(value=>value/255).map(channel=>channel<=0.04045?channel/12.92:((channel+0.055)/1.055)**2.4).reduce((sum,channel,index)=>sum+channel*[0.2126,0.7152,0.0722][index],0);
   const inks=await page.evaluate(()=>['--on-table','--on-table-muted'].map(token=>{
    const probe=document.createElement('span');
@@ -173,32 +211,32 @@ for (const colorScheme of ['light','dark'] as const) {
    const [light,dark]=[luminance(ink),luminance(table)].sort((a,b)=>b-a);
    expect((light+0.05)/(dark+0.05)).toBeGreaterThanOrEqual(4.5);
   }
-  const leaves=page.locator('.table-leaf');
-  await expect(leaves).toHaveCount(4);
-  for(const leaf of await leaves.all()) await expect(leaf).toBeVisible();
-  // Only the tip of the tucked leaf shows above the closed book; the rest is under it.
-  const tucked=page.locator('.table-leaf.tucked');
+  const props=page.locator('.table-prop');
+  await expect(props).toHaveCount(4);
+  for(const prop of await props.all()) await expect(prop).toBeVisible();
+  // Only the tip of the tucked one shows above the closed book; the rest is under it.
+  const tucked=page.locator('.table-prop.tucked');
   const book=(await page.locator('.book').boundingBox())!, before=(await tucked.boundingBox())!;
   expect(before.y).toBeLessThan(book.y);
   expect(before.y+before.height).toBeGreaterThan(book.y);
-  expect(await tucked.evaluate(leaf=>getComputedStyle(leaf).zIndex)).toBe('0');
+  expect(await tucked.evaluate(prop=>getComputedStyle(prop).zIndex)).toBe('0');
   await openBook(page);
   await expect(page.locator('.opening')).toHaveClass(/lifted/);
-  await expect.poll(()=>tucked.evaluate(leaf=>leaf.getAnimations().length),{timeout:4000}).toBe(0);
+  await expect.poll(()=>tucked.evaluate(prop=>prop.getAnimations().length),{timeout:4000}).toBe(0);
   // It comes to rest on the table below the dates, never over them.
   const landed=(await tucked.boundingBox())!, last=(await page.locator('#dates a:visible').last().boundingBox())!;
   expect(landed.y).toBeGreaterThan(last.y+last.height);
  });
 }
 
-test('the autumn look belongs to the season: without it the table, the cloth and the cover window are as before',async({page})=>{
+test('the season’s look belongs to the season: without it the table, the cloth and the cover window are as before',async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto('http://127.0.0.1:4323');
  await page.evaluate(()=>document.documentElement.removeAttribute('data-season'));
  await expect.poll(()=>page.evaluate(()=>getComputedStyle(document.body).backgroundColor)).toBe('rgb(214, 223, 226)');
  expect(await page.locator('.cover-window').evaluate(window=>getComputedStyle(window).backgroundColor)).toBe('rgb(191, 226, 240)');
  expect(await page.locator('.cover .front').evaluate(front=>getComputedStyle(front).backgroundColor)).toBe('rgb(31, 75, 103)');
- await expect(page.locator('.table-leaf').first()).toBeHidden();
+ for(const prop of await page.locator('.table-prop').all()) await expect(prop).toBeHidden();
 });
 
 for (const width of [390,1180]) {
@@ -221,9 +259,9 @@ for (const width of [390,1180]) {
   await arrow.click();
   await expect.poll(async()=>(await page.locator('#avisos').boundingBox())!.y).toBeLessThan(40);
   await expect(arrow).toBeHidden();
-  // The pencil and the pressed leaves leave the table as the notices slide over it.
+  // The pencil and whatever the season laid on the table leave it as the notices slide over it.
   await expect.poll(()=>page.locator('.pencil').evaluate(pencil=>getComputedStyle(pencil).opacity)).toBe('0');
-  await expect.poll(()=>page.locator('.table-leaf').evaluateAll(leaves=>leaves.map(leaf=>getComputedStyle(leaf).opacity))).toEqual(['0','0','0','0']);
+  await expect.poll(()=>page.locator('.table-prop').evaluateAll(props=>props.map(prop=>getComputedStyle(prop).opacity))).toEqual(Array(season?4:0).fill('0'));
  });
 }
 
@@ -251,7 +289,7 @@ test('dates that do not fit wait behind a link, and the open book grows to show 
  await expect(more).toHaveAttribute('aria-expanded','true');
  await expect(more).toHaveText('Mostra’n menys');
  await expect(page.locator('.opening')).toHaveClass(/released/);
- await expect(page.locator('.table-leaf').first()).toBeHidden();
+ for(const prop of await page.locator('.table-prop').all()) await expect(prop).toBeHidden();
  expect(Math.abs((await page.locator('.book').boundingBox())!.y-before)).toBeLessThan(2);
  expect((await page.locator('#dates').boundingBox())!.height).toBeGreaterThan(cover+100);
  await more.click();
@@ -298,9 +336,10 @@ test('with reduced motion the cover and every date simply sit on the page',async
  // Last year's monster is already in its window, reading.
  expect(await page.locator('.cover-scene').evaluate(svg=>svg.getAnimations({subtree:true}).length)).toBe(0);
  expect(await page.locator('.cover .reader').evaluate(reader=>getComputedStyle(reader).opacity)).toBe('1');
- // Autumn leaves already lie on the sand, and none are laid on the table.
- expect(await page.locator('.cover .falling-leaf').evaluateAll(leaves=>leaves.map(leaf=>getComputedStyle(leaf).opacity))).toEqual(Array(6).fill('1'));
- await expect(page.locator('.table-leaf').first()).toBeHidden();
+ // Autumn leaves already lie on the sand, the Tió simply sits there, and nothing is laid on the table.
+ expect(await page.locator('.cover .falling-leaf').evaluateAll(leaves=>leaves.map(leaf=>getComputedStyle(leaf).opacity))).toEqual(Array(season==='autumn'?6:0).fill('1'));
+ expect(await page.locator('.cover .tio-hop').evaluateAll(hops=>hops.map(hop=>getComputedStyle(hop).getPropertyValue('--story-y').trim()))).toEqual(Array(season==='winter'?1:0).fill('0'));
+ for(const prop of await page.locator('.table-prop').all()) await expect(prop).toBeHidden();
  await expect(page.locator('.upcoming-event:visible')).toHaveCount(3);
  const cover=(await page.locator('.cover').boundingBox())!, dates=(await page.locator('#dates').boundingBox())!;
  expect(dates.y).toBeGreaterThan(cover.y+cover.height);

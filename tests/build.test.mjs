@@ -352,6 +352,7 @@ test('the AFA Christmas volunteers notice gives the charity hot chocolate a one-
   // Its pop-up is the stall under the sports hall porch, with Oncle Buscall and the Tió arriving.
   assert.equal((card.match(/<div class="piece"/g)||[]).length,5,path);
   assert.match(card,/<ellipse cx="24" cy="13\.6" rx="4\.8" ry="\.7"/,path);
+  assert.ok(card.includes('<use href="#tio" width="13" height="9"'),path);
   assert.ok(card.includes(`>${sign}</text>`),path);
  }
 });
@@ -539,18 +540,31 @@ test('September, October and November menus are retired while December and the y
  }
 });
 
-test('the board wears the season set in src/lib/season.ts, and nothing of autumn outside it',()=>{
- const autumn=season==='autumn';
+test('the board wears the season set in src/lib/season.ts, and nothing of another season',()=>{
+ const autumn=season==='autumn', winter=season==='winter';
  for(const path of ['','es/','en/']){
   const html=readFileSync(`dist/${path}index.html`,'utf8');
   const count=pattern=>(html.match(pattern)||[]).length;
-  assert.equal(/<html lang="[a-z]+" data-season="autumn">/.test(html),autumn,path);
-  // two plane trees through the cover window, leaves that fall there, pressed leaves on the table,
-  // and endpapers of leaves and chestnuts inside the front cover and around the menus pocket
+  assert.equal(/<html lang="[a-z]+" data-season="([a-z]+)">/.exec(html)?.[1],season,path);
+  // Whatever the season, four things lie on the table, one of them tucked into the book.
+  assert.equal(count(/class="table-prop /g),season?4:0,path);
+  assert.equal(count(/class="table-prop tucked"/g),season?1:0,path);
+  assert.equal(count(/fill="url\(#endpaper\)"/g),season?0:1,path);
+  // In autumn: two plane trees through the cover window, leaves that fall there, pressed leaves on the table,
+  // and endpapers of leaves and chestnuts inside the front cover and around the menus pocket.
   assert.equal(count(/<use href="#plane-tree"/g),autumn?2:0,path);
   assert.equal(count(/class="falling-leaf"/g),autumn?6:0,path);
-  assert.equal(count(/class="table-leaf /g),autumn?4:0,path);
+  assert.equal(count(/<use href="#plane-leaf" x="-34" y="-34" width="68" height="68"/g),autumn?4:0,path);
   assert.equal(count(/fill="url\(#endpaper-autumn\)"/g),autumn?1:0,path);
   assert.equal(count(/fill="url\(#endpaper-autumn-back\)"/g),autumn?1:0,path);
+  // In winter: two bare plane trees, a garland on the school, the teacher's scarf and the Tió on the sand; holly,
+  // mandarins, a pine cone and a paper snowflake on the table; and endpapers of holly, mandarins, stars and Tions.
+  assert.equal(count(/<use href="#plane-tree-bare"/g),winter?2:0,path);
+  assert.equal(count(/class="garland"/g),winter?1:0,path);
+  assert.equal(count(/class="scarf"/g),winter?1:0,path);
+  assert.equal(count(/<g class="tio-hop"><use href="#tio"/g),winter?1:0,path);
+  for(const prop of ['holly','mandarins','pine-cone','paper-snowflake']) assert.equal(count(new RegExp(`class="table-prop [a-z]+"[^>]*><use href="#${prop}"`,'g')),winter?1:0,`${path} ${prop}`);
+  assert.equal(count(/fill="url\(#endpaper-winter\)"/g),winter?1:0,path);
+  assert.equal(count(/fill="url\(#endpaper-winter-back\)"/g),winter?1:0,path);
  }
 });

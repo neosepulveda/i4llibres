@@ -1,0 +1,37 @@
+/* Winter, while src/lib/season.ts says so: a fir-green cloth on a cream wool blanket (dark wool under the lamp),
+   a clear cold sky through the cover window over bare plane trees, a garland on the school and the Tió on the sand,
+   and holly, mandarins, a pine cone and a paper snowflake on the table. Every rule hangs on [data-season=winter],
+   and each day rule that :root[data-theme=fosc] also sets has a night rule of its own. The drawings and the
+   endpapers of holly, mandarins, stars and Tions are chosen in the markup. */
+
+/* the table: a knitted blanket, its stitches in columns of Vs; the cloth turns fir green */
+:root[data-season=winter]{--cloth:#2c5b43;--cloth-dark:#1e4331;--table:#e8e0ce;--on-table-muted:#4a4339;--shadow:rgba(48,40,28,.22);--shadow-strong:rgba(48,40,28,.34)}
+:root[data-season=winter][data-theme=fosc]{--cloth:#22472f;--cloth-dark:#173421;--table:#151922;--on-table-muted:#b8ae99;--shadow:rgba(0,0,0,.5);--shadow-strong:rgba(0,0,0,.62)}
+[data-season=winter] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10.5'%3E%3Cg fill='rgba(255,255,255,.34)' stroke='rgba(112,88,52,.17)' stroke-width='.7'%3E%3Cellipse cx='4.1' cy='5.25' rx='1.9' ry='4' transform='rotate(-28 4.1 5.25)'/%3E%3Cellipse cx='7.9' cy='5.25' rx='1.9' ry='4' transform='rotate(28 7.9 5.25)'/%3E%3C/g%3E%3C/svg%3E");background-size:15px 13.125px}
+[data-season=winter][data-theme=fosc] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10.5'%3E%3Cg fill='rgba(255,240,214,.035)' stroke='rgba(0,0,0,.4)' stroke-width='.7'%3E%3Cellipse cx='4.1' cy='5.25' rx='1.9' ry='4' transform='rotate(-28 4.1 5.25)'/%3E%3Cellipse cx='7.9' cy='5.25' rx='1.9' ry='4' transform='rotate(28 7.9 5.25)'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* the cover window: a clear, cold sky and pale sand, the plane trees' bark and seed balls, and the Tió's face */
+[data-season=winter] .cover-window{--sky:#d6e6ef;--sky-light:#f4f8fa;--skyline:#adc3d1;--sun:#f4d27c;--sea:#2d6994;--sea-light:#6b9fc4;--sand:#eadcc0;--sand-dark:#d4c29d;
+  --bark:#b1a487;--bark-patch:#83785c;--seed-ball:#7a5634;--tio-face:#f3e2c1;--tio-blanket:var(--escola)}
+[data-season=winter][data-theme=fosc] .cover-window{--sky:#1c2548;--sky-light:#283259;--skyline:#131a36;--sun:#f1e4b6;--sea:#16345a;--sea-light:#274d7a;--sand:#8c8470;--sand-dark:#756d5a;
+  --bark:#857c66;--bark-patch:#5f5848;--seed-ball:#4c3620;--tio-face:#cdbb97}
+/* While the monster waves, the Tió hops twice. Like the monster it moves by a registered number, so Chrome keeps the
+   tilted cover sharp, and it doesn't fill forwards: once the story ends it simply sits on the sand. */
+.tio-hop{transform:translate(0,calc(var(--story-y) * 1px))}
+html.motion .tio-hop{animation:tio-hop 8s backwards}
+@keyframes tio-hop{
+  0%,27%{--story-y:0;animation-timing-function:ease-out}
+  29%{--story-y:-1.6;animation-timing-function:ease-in}
+  31%{--story-y:0;animation-timing-function:ease-out}
+  33%{--story-y:-1.1;animation-timing-function:ease-in}
+  35%,100%{--story-y:0}
+}
+
+/* on the table, partly under the book: how they come and go is in site.css */
+[data-season=winter] .table-prop{filter:drop-shadow(0 1.5px 1.5px rgba(50,36,18,.3))}
+[data-season=winter][data-theme=fosc] .table-prop{filter:brightness(.72) drop-shadow(0 1.5px 2px rgba(0,0,0,.55))}
+[data-season=winter] .table-prop.one{--holly:#2f6b45;--holly-vein:#8cc596;--berry:#c8322a;width:112px;left:calc(50% - var(--pw) / 2 - 64px);top:calc(50% - var(--pw) * .62 - 8px);transform:rotate(-24deg)}
+[data-season=winter] .table-prop.two{--mandarin:#f08a24;--mandarin-leaf:#2f6b45;width:104px;left:calc(50% + var(--pw) / 2 - 40px);top:calc(50% + var(--pw) * .5);transform:rotate(-8deg)}
+[data-season=winter] .table-prop.three{--cone:#9a6a3e;--cone-dark:#5e3d20;width:46px;left:calc(50% - var(--pw) / 2 - 22px);top:calc(50% + var(--pw) * .5);transform:rotate(-58deg)}
+/* a paper snowflake tucked in at the top of the book, so only its tip shows */
+[data-season=winter] .table-prop.tucked{--flake:#fbf9f3;width:70px;left:calc(50% - var(--pw) * .2);top:calc(50% - var(--pw) * .56 - 26px);transform:rotate(-12deg)}

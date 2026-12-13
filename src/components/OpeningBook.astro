@@ -1,20 +1,28 @@
 ---
 import { messages, type Language } from '../lib/i18n';
 import CoverScene from './CoverScene.astro';
-import { season } from '../lib/season';
+import { season, type Season } from '../lib/season';
 interface Props { language: Language }
 const { language } = Astro.props;
 const t = messages[language];
 const children = [['classe','skin-1','hair-4'],['escola','skin-2','hair-1'],['red','skin-3','hair-3'],['afa','skin-4','hair-2'],['sea-light','skin-5','hair-3']];
-// In autumn, pressed leaves lie on the table, partly under the book, and one tucked in at the top slips out as the cover lifts.
-const tableLeaves = season === 'autumn' ? ['table-leaf one', 'table-leaf two', 'table-leaf three', 'table-leaf tucked'] : [];
+// Each season lays a few things on the table, partly under the book, and tucks one in at the top that slips out as
+// the cover lifts: pressed plane leaves in autumn; in winter a sprig of holly, mandarins, a pine cone and a paper snowflake.
+type Prop = readonly [place: string, symbol: string, viewBox: readonly [number, number, number, number]];
+const leaf = [-34, -34, 68, 68] as const;
+const seasonProps: Record<Season, readonly Prop[]> = {
+  autumn: [['one', 'plane-leaf', leaf], ['two', 'plane-leaf', leaf], ['three', 'plane-leaf', leaf], ['tucked', 'plane-leaf', leaf]],
+  winter: [['one', 'holly', [-12, -12, 24, 24]], ['two', 'mandarins', [-20, -13, 40, 26]], ['three', 'pine-cone', [-8, -12.4, 16, 24.4]], ['tucked', 'paper-snowflake', [-12, -12, 24, 24]]],
+};
+const tableProps = season ? seasonProps[season] : [];
+const endpaper = season ? `endpaper-${season}` : 'endpaper';
 ---
 <section class="opening" aria-labelledby="upcoming-title">
   <div class="stage">
     <svg class="prop pencil" aria-hidden="true" viewBox="0 0 120 12">
       <path d="M8 2h96v8H8z" fill="#f2c14e"/><path d="M8 2h96v2.6H8z" fill="#f7d77e"/><path d="M104 2h8v8h-8z" fill="#e8a7a4"/><path d="M104 2h3v8h-3z" fill="#c7cdd1"/><path d="M8 2 0 6l8 4z" fill="#e8c9a0"/><path d="M0 6l2.6-1.3v2.6z" fill="#1d2533"/>
     </svg>
-    {tableLeaves.map(leaf => <svg class={leaf} aria-hidden="true" viewBox="-34 -34 68 68"><use href="#plane-leaf" x="-34" y="-34" width="68" height="68"/></svg>)}
+    {tableProps.map(([place, symbol, [x, y, width, height]]) => <svg class={`table-prop ${place}`} aria-hidden="true" viewBox={`${x} ${y} ${width} ${height}`}><use href={`#${symbol}`} x={x} y={y} width={width} height={height}/></svg>)}
     <svg class="prop desk-lamp night" aria-hidden="true" viewBox="0 0 120 90">
       <path d="M120 8H70q-8 0-10 8l-6 22" fill="none" stroke="#39404f" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="38" r="5" fill="#39404f"/>
       <path d="M30 44l40-10 10 22-44 12z" fill="#2f3749"/><ellipse cx="58" cy="62" rx="22" ry="5" transform="rotate(-15 58 62)" fill="#ffe3a3"/>
@@ -28,7 +36,7 @@ const tableLeaves = season === 'autumn' ? ['table-leaf one', 'table-leaf two', '
           <div class="cover-foot"><b>Escola La Mar Bella</b>{t.courseCover}</div>
         </div>
         <div class="face inside">
-          <svg class="endpapers" viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice"><rect width="120" height="160" fill={season === 'autumn' ? 'url(#endpaper-autumn)' : 'url(#endpaper)'}/></svg>
+          <svg class="endpapers" viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice"><rect width="120" height="160" fill={`url(#${endpaper})`}/></svg>
           <div class="bookplate"><svg viewBox="0 0 72 18">{children.map(([clothes,skin,hair],index) => <use href="#child" x={2 + index * 14} width="12" height="18" style={`--clothes:var(--${clothes});--skin:var(--${skin});--hair:var(--${hair})`}/>)}</svg><p>{t.bookplate}</p></div>
         </div>
       </div>

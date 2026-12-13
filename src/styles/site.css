@@ -502,6 +502,23 @@ html.motion .opening.released{height:auto}
 html.motion .opening.released .stage{position:relative;height:auto;padding:var(--released-top,90px) 0 36px}
 html.motion .opening.released .pencil{top:calc(91svh - 15px);bottom:auto;z-index:0}
 .open-book{display:none}
+/* Whatever the season lays on the table (its stylesheet says what and where) lies partly under the closed book and
+   leaves with the pencil. The one tucked in at the top, turned -12deg so only its tip shows, slips out once the cover
+   lifts and falls to the table below the dates. Without motion there is nothing on the table. */
+.table-prop{display:none;position:absolute;z-index:0;pointer-events:none;transition:opacity .4s}
+html.motion[data-season] .table-prop{display:block}
+html.motion .opening.reading .table-prop{opacity:0}
+html.motion .opening.released .table-prop{display:none}
+html.motion .opening.lifted .table-prop.tucked{z-index:4;transform:translate(calc(var(--pw) * -.2),calc(var(--pw) * 1.2 + 40px)) rotate(-58deg);
+  animation:slip-out 2.6s cubic-bezier(.45,.05,.55,.95) backwards}
+@keyframes slip-out{
+  0%{transform:rotate(-12deg);z-index:0}
+  12%{transform:translate(4px,-30px) rotate(-2deg);z-index:0}
+  13%{z-index:4}
+  35%{transform:translate(calc(var(--pw) * -.16),calc(var(--pw) * .3)) rotate(-38deg)}
+  58%{transform:translate(calc(var(--pw) * .04),calc(var(--pw) * .62)) rotate(18deg)}
+  80%{transform:translate(calc(var(--pw) * -.12),calc(var(--pw) * .92)) rotate(-24deg)}
+}
 /* Once the cover is halfway open, an arrow in pencil on the table points to the notices, until they come into view. */
 .to-notices{display:none}
 html.motion .to-notices{position:absolute;left:50%;bottom:max(8px,env(safe-area-inset-bottom));z-index:5;display:flex;flex-direction:column;align-items:center;min-width:96px;min-height:44px;

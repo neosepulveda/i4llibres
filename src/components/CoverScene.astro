@@ -6,8 +6,15 @@
 // back when the monster waves. She is only on the cover; notices keep the children on their own.
 // In autumn two plane trees turn behind the school and their leaves lie on the sand. With motion a few
 // more fall during the story and settle there as it ends, so nothing keeps moving afterwards.
+// In winter the plane trees stand bare with their seed balls, a garland swags along the school's roof,
+// the teacher wears a scarf, and the Tió sits on the sand in its barretina and blanket. With motion
+// it hops twice while the monster waves, and then sits still.
 import { season } from '../lib/season';
 const autumn = season === 'autumn';
+const winter = season === 'winter';
+// The garland hangs from the roof in four swags, with a bow where they meet and a bauble under each.
+const hooks = [1, 12.5, 24, 35.5, 47] as const;
+const baubles = ['red', 'yellow', 'sea-light', 'red'] as const;
 ---
 <svg class="cover-scene" viewBox="0 0 100 82" preserveAspectRatio="xMidYMax slice">
   <g class="cover-zoom">
@@ -15,6 +22,7 @@ const autumn = season === 'autumn';
     <g transform="translate(0 -6)">
       <use href="#school-back" width="100" height="90"/>
       <g filter="url(#piece-shadow)">
+        {winter && <g class="bare-trees"><use href="#plane-tree-bare" x="9" y="27" width="25" height="28.3"/><use href="#plane-tree-bare" x="67" y="25.5" width="26" height="29.5"/></g>}
         {autumn && <g class="plane-trees"><use href="#plane-tree" x="9" y="27" width="25" height="28.3"/><use href="#plane-tree" x="67" y="25.5" width="26" height="29.5"/></g>}
         <g transform="translate(70 55.5)"><g class="monster peeking"><use href="#monster" x="-5" y="-13" width="10" height="14"/><path d="M2.7-6q1.3.9 1.5 2.4" style="fill:none;stroke:var(--lilac);stroke-width:1;stroke-linecap:round"/></g></g>
         <use href="#school-building" width="100" height="90"/>
@@ -34,6 +42,12 @@ const autumn = season === 'autumn';
             <path d="M34.6 15.1q-.6-.35-1.25-.28v-.85q.65-.07 1.25.28zM34.6 15.1q.6-.35 1.25-.28v-.85q-.65-.07-1.25.28z" style="fill:var(--white)"/>
           </g></svg>
           <rect x="33" y="11" width="4.4" height="4.2" rx=".4" style="fill:none;stroke:var(--white);stroke-width:.35"/>
+          {winter && <g class="garland">
+            <path d={`M${hooks[0]} 8.8${hooks.slice(1).map((x, i) => `Q${(x + hooks[i]) / 2} 11.6 ${x} 8.8`).join('')}`} style="fill:none;stroke:var(--grass-dark);stroke-width:1;stroke-linecap:round"/>
+            <path d={`M${hooks[0]} 8.8${hooks.slice(1).map((x, i) => `Q${(x + hooks[i]) / 2} 11.6 ${x} 8.8`).join('')}`} style="fill:none;stroke:var(--grass-light);stroke-width:.35;stroke-dasharray:.4 .8"/>
+            {baubles.map((colour, i) => { const x = (hooks[i] + hooks[i + 1]) / 2; return <g><path d={`M${x} 10.1v.5`} style="stroke:var(--black);stroke-width:.15"/><circle cx={x} cy="11" r=".5" style={`fill:var(--${colour})`}/></g>; })}
+            {hooks.map(x => <path d={`M${x} 8.8l-1.1-.6v1.2zM${x} 8.8l1.1-.6v1.2z`} style="fill:var(--red)"/>)}
+          </g>}
         </svg>
         <g transform="translate(79 57)"><g class="monster walking"><use href="#monster" x="-5" y="-13" width="10" height="14"/><g transform="translate(2.7 -6)"><path class="waving" d="M0 0q1.3.9 1.5 2.4" style="fill:none;stroke:var(--lilac);stroke-width:1;stroke-linecap:round"/></g></g></g>
         <use href="#school-front" width="100" height="90"/>
@@ -45,6 +59,7 @@ const autumn = season === 'autumn';
         <use href="#school-children" x="5" width="100" height="90" style="--first-arm-free:none"/>
         <g class="teacher" transform="translate(6 45)">
           <use href="#teacher" width="14" height="27"/>
+          {winter && <path class="scarf" d="M4.6 7.1q2.4 1.3 4.8 0l.2 1.3q-2.6 1.4-5.2 0zM8 8.4l1 3.4-1.3.3-.6-3.3z" style="fill:var(--red)"/>}
           <path d="M10.6 8.9q1.9 3.8 3.8 7.6" style="fill:none;stroke:var(--cloth);stroke-width:1.5;stroke-linecap:round"/><circle cx="14.5" cy="16.7" r=".75" style="fill:var(--skin-6)"/>
           <g transform="translate(3.4 8.9)"><g class="book-wave">
             <path d="M0 0q-.9-3.6-1.3-7.6" style="fill:none;stroke:var(--cloth);stroke-width:1.5;stroke-linecap:round"/><circle cx="-1.3" cy="-7.7" r=".75" style="fill:var(--skin-6)"/>
@@ -54,6 +69,7 @@ const autumn = season === 'autumn';
             </g>
           </g></g>
         </g>
+        {winter && <g transform="translate(91.8 76.6) scale(-1 1)"><g class="tio-hop"><use href="#tio" x="-9.1" y="-12.6" width="18.2" height="12.6"/></g></g>}
       </g>
     </g>
   </g>

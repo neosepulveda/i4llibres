@@ -35,24 +35,11 @@ html.motion .falling-leaf{animation-name:leaf-fall;animation-timing-function:eas
   100%{--fall-x:0;--fall-y:0;--fall-turn:0;--fall-flip:1;--fall-opacity:1}
 }
 
-/* pressed leaves on the table, partly under the book, cleared away with the pencil */
-.table-leaf{display:none;position:absolute;z-index:0;pointer-events:none;filter:drop-shadow(0 1px 1.2px rgba(60,30,8,.3));transition:opacity .4s}
-html.motion[data-season=autumn] .table-leaf{display:block}
-html.motion[data-season=autumn][data-theme=fosc] .table-leaf{filter:brightness(.7) drop-shadow(0 1px 1.5px rgba(0,0,0,.5))}
-html.motion .opening.reading .table-leaf{opacity:0}
-html.motion .opening.released .table-leaf{display:none}
-.table-leaf.one{--pl:#b4472b;--pl-vein:#7c2c16;width:104px;left:calc(50% - var(--pw) / 2 - 58px);top:calc(50% - var(--pw) * .62 - 20px);transform:rotate(-32deg)}
-.table-leaf.two{--pl:#dc9a2c;--pl-vein:#94621c;width:84px;left:calc(50% + var(--pw) / 2 - 30px);top:calc(50% + var(--pw) * .5);transform:rotate(148deg)}
-.table-leaf.three{--pl:#a06a33;--pl-vein:#6a4420;width:60px;left:calc(50% - var(--pw) / 2 - 18px);top:calc(50% + var(--pw) * .56);transform:rotate(-104deg)}
-/* tucked in at the top of the book, so only its tip shows; once the cover lifts it slips out and falls to the table */
-.table-leaf.tucked{--pl:#a3322a;--pl-vein:#661b15;width:76px;left:calc(50% - var(--pw) * .22);top:calc(50% - var(--pw) * .56 - 30px);transform:rotate(-12deg)}
-html.motion[data-season=autumn] .opening.lifted .table-leaf.tucked{z-index:4;transform:translate(calc(var(--pw) * -.2),calc(var(--pw) * 1.2 + 40px)) rotate(-58deg);
-  animation:slip-out 2.6s cubic-bezier(.45,.05,.55,.95) backwards}
-@keyframes slip-out{
-  0%{transform:rotate(-12deg);z-index:0}
-  12%{transform:translate(4px,-30px) rotate(-2deg);z-index:0}
-  13%{z-index:4}
-  35%{transform:translate(calc(var(--pw) * -.16),calc(var(--pw) * .3)) rotate(-38deg)}
-  58%{transform:translate(calc(var(--pw) * .04),calc(var(--pw) * .62)) rotate(18deg)}
-  80%{transform:translate(calc(var(--pw) * -.12),calc(var(--pw) * .92)) rotate(-24deg)}
-}
+/* pressed leaves on the table, partly under the book: how they come and go is in site.css */
+[data-season=autumn] .table-prop{filter:drop-shadow(0 1px 1.2px rgba(60,30,8,.3))}
+[data-season=autumn][data-theme=fosc] .table-prop{filter:brightness(.7) drop-shadow(0 1px 1.5px rgba(0,0,0,.5))}
+[data-season=autumn] .table-prop.one{--pl:#b4472b;--pl-vein:#7c2c16;width:104px;left:calc(50% - var(--pw) / 2 - 58px);top:calc(50% - var(--pw) * .62 - 20px);transform:rotate(-32deg)}
+[data-season=autumn] .table-prop.two{--pl:#dc9a2c;--pl-vein:#94621c;width:84px;left:calc(50% + var(--pw) / 2 - 30px);top:calc(50% + var(--pw) * .5);transform:rotate(148deg)}
+[data-season=autumn] .table-prop.three{--pl:#a06a33;--pl-vein:#6a4420;width:60px;left:calc(50% - var(--pw) / 2 - 18px);top:calc(50% + var(--pw) * .56);transform:rotate(-104deg)}
+/* tucked in at the top of the book, so only its tip shows */
+[data-season=autumn] .table-prop.tucked{--pl:#a3322a;--pl-vein:#661b15;width:76px;left:calc(50% - var(--pw) * .22);top:calc(50% - var(--pw) * .56 - 30px);transform:rotate(-12deg)}

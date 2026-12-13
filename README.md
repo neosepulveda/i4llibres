@@ -234,7 +234,7 @@ adapted:
 
 ## Change the season
 
-The board dresses for the season named in `src/lib/season.ts`: in autumn, a russet cloth on an oak table, plane trees through the cover window, leaves on the table and in the endpapers. Set it to `undefined` for the board without a season. Each season keeps its look in its own stylesheet, such as `src/styles/autumn.css`, under `[data-season=…]`.
+The board dresses for the season named in `src/lib/season.ts`: `'autumn'` (a russet cloth on an oak table, plane trees through the cover window, leaves on the table and in the endpapers) or `'winter'` (a fir-green cloth on a wool blanket, bare plane trees, a garland on the school and the Tió on the sand, holly, mandarins and a pine cone on the table, a paper snowflake in the book). Set it to `undefined` for the board without a season. Each season keeps its look in its own stylesheet, `src/styles/autumn.css` or `src/styles/winter.css`, under `[data-season=…]`; the browser tests check the season that is set.
 
 ## Language and appearance preferences
 
