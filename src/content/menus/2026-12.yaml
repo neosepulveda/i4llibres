@@ -1,0 +1,6 @@
+# Written by bin/menus from Menjadors Biosca's menus. Name each adapted menu as its sheet does.
+month: "2026-12"
+menus:
+  - basal
+  - sopars
+adapted: []

@@ -156,8 +156,6 @@ test('the notices that ended in October leave the board with their dates, calend
    assert.doesNotMatch(html,new RegExp(`id="avis-${id}"|href="#avis-${id}"`),`${path}${id}`);
    assert.equal(existsSync(`dist/${path}calendar/${id}.ics`),false,`${path}${id}`);
   }
-  // The month's lunchtime programme is a card in the pocket only, with the month's menus.
-  assert.match(html.match(/<section class="back-endpaper" id="menus"[\s\S]*?<\/section>/)[0],/<a class="menu-card" href="\/downloads\/menjador-activitats-2026-11\.jpg"/,path);
  }
  for(const image of ['castanyada-cartell-2026','castanyada-preus-bar-2026']) assert.equal(existsSync(`dist/downloads/${image}.jpg`),false,image);
 });
@@ -524,16 +522,19 @@ test('the updated timetable postpones workshops with their times, changes Friday
  }
 });
 
-test('September and October menus are retired while November and the yearly service sheet stay available',()=>{
- for(const month of ['2026-09','2026-10']){
+// December came late, on 13 December, as only the main menu and the dinners. November went with it,
+// lunchtime programme and adapted menus included, at the user's word.
+test('September, October and November menus are retired while December and the yearly service sheet stay available',()=>{
+ for(const month of ['2026-09','2026-10','2026-11']){
   assert.equal(existsSync(`src/content/menus/${month}.yaml`),false,month);
   assert.equal(readdirSync('dist/downloads').some(name=>name.startsWith('menjador-')&&name.includes(`-${month}.`)),false,month);
  }
- for(const [path,label] of [['','Menús de novembre'],['es/','Menús de noviembre'],['en/','November menus']]){
+ for(const [path,label] of [['','Menús de desembre'],['es/','Menús de diciembre'],['en/','December menus']]){
   const html=readFileSync(`dist/${path}index.html`,'utf8');
   assert.ok(html.includes(label),path);
-  assert.doesNotMatch(html,/\/downloads\/menjador-[^"<>]*-2026-(09|10)\./);
-  assert.ok(html.includes('/downloads/menjador-basal-2026-11.jpg'),path);
+  assert.doesNotMatch(html,/\/downloads\/menjador-[^"<>]*-2026-(09|10|11)\./);
+  assert.ok(html.includes('/downloads/menjador-basal-2026-12.jpg'),path);
+  assert.ok(html.includes('/downloads/menjador-sopars-2026-12.jpg'),path);
   assert.ok(html.includes('/downloads/menjador-informacions-espai-migdia-2026-2027.jpg'),path);
  }
 });
