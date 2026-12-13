@@ -1,6 +1,6 @@
 ---
 title: "Christmas at school: the programme, Jumper’s Day and the sixth-grade hampers"
-description: "From 30 November to 10 December you can bring products for the sixth grade’s Christmas hampers, and on Tuesday 15 December, Jumper’s Day, the children go to school in a Christmas jumper."
+description: "On Tuesday 15 December, Jumper’s Day, the children go to school in a Christmas jumper, and at 9:00 there is the food collection at the school entrance."
 note: "The Christmas programme and the hampers"
 images:
   - title: "The school’s Christmas programme"
@@ -8,11 +8,8 @@ images:
 event:
   title: "Jumper’s Day: Christmas jumpers at school"
   location: "Escola La Mar Bella"
-  description: "The whole school community comes in a Christmas jumper. The programme also puts the food collection for the Sagrat Cor parish on that day, with boxes at the school entrance."
+  description: "The whole school community comes in a Christmas jumper. At 9:00, at the school entrance, there is the collection of non-perishable food for the Sagrat Cor parish."
 moreEvents:
-  - title: "Last day to bring products for the sixth-grade hampers"
-    location: "Escola La Mar Bella"
-    description: "Bring products for the sixth grade’s Christmas hampers to Inma, the caretaker. You can bring them from 30 November."
   - title: "Eyes in the trees around the school"
     location: "Escola La Mar Bella"
     description: "Keep an eye on the trees around the school in case eyes appear. If you see some, tell the school straight away: it will need to get in touch with Oncle Buscall."
@@ -36,8 +33,8 @@ The school has sent its Christmas programme in the email **“NADAL A L'ESCOLA L
 
 **What to do**
 
-- **From Monday 30 November to Thursday 10 December:** you can bring **products for the Christmas hampers** to **Inma, the caretaker**.
-- **Tuesday 15 December, Jumper’s Day:** the children go to school in a **Christmas jumper**, like the whole school community. The programme also puts the **food collection** for the Sagrat Cor parish on that day: the boxes are at the school entrance.
+- **Tuesday 15 December, Jumper’s Day:** the children go to school in a **Christmas jumper**, like the whole school community.
+- **Tuesday 15 December, at 9:00: food collection** for the Sagrat Cor parish, which will pass it on to the most vulnerable families in the area. Leave it at the **school entrance**, where teachers will sort it. The school asks for **non-perishable food**: tinned pulses, vegetables, fish or meat, rice and pasta, milk and fortified plant drinks, oil in small or medium bottles, nuts, dried fruit, dry bread, rusks, breadsticks and stock in cartons. Best avoided: biscuits, pastries and sweets, sugary cereals, ready meals high in salt or fat, and fizzy drinks. It comes from the email **“Recollida d’aliments per a les famílies més vulnerables – 15 de desembre”**, of 10 December.
 - **Friday 8 January**, the first day of class after the holidays: the children can bring a **toy from the Three Kings** to share with their classmates.
 
 **The Christmas programme**
@@ -51,6 +48,6 @@ The school has sent its Christmas programme in the email **“NADAL A L'ESCOLA L
 
 **The sixth-grade hampers**
 
-As every year, the AFA is **raffling two Christmas hampers**, made from the products families across the whole school bring in. The sixth-grade pupils sell tickets at the **afternoon pick-up, at 16:30**, from 27 November, and any family can buy one. What they raise goes to the farewell celebration they will hold at the end of the year. The hampers are on show at the school.
+As every year, the AFA is **raffling two Christmas hampers**, made from the products families across the whole school have brought in. The sixth-grade pupils sell tickets at the **afternoon pick-up, at 16:30**, from 27 November, and any family can buy one. What they raise goes to the farewell celebration they will hold at the end of the year. The hampers are on show at the school.
 
 The **draws are on Monday 14 and Tuesday 15 December**. The winning ticket is the one matching the **last three digits of that day’s winning ONCE number**: Monday’s for the first hamper and Tuesday’s for the second. Torn or altered tickets don’t count. If nobody has come forward with a winning number by 16:30 on Friday 18 December, the prize passes to the next closest numbers after it, by the ONCE lottery’s combination, whose holders come to the school by **16:30 on 21 December**.

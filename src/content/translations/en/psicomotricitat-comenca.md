@@ -1,17 +1,9 @@
 ---
-title: "Psychomotricity open session: Thursday 3 December"
-description: "Sandra has confirmed the new date for the open session, which the strike on 26 November had cancelled."
-note: "What Sandra said and where to meet"
-event:
-  title: "I4B psychomotricity open session"
-  location: "Escola La Mar Bella"
-  description: "The Llibres’ psychomotricity session, open to families, moved from 26 November because of the education sector strike. The email gives no time: this is the usual Thursday session, from 9:00 to 10:30."
+title: "Thursday psychomotricity at the sports hall"
+description: "Every Thursday, meet directly at the sports hall at 9:00. Remember to put the children’s socks on."
+note: "Where to meet and what to bring"
 ---
-Sandra has confirmed that the **psychomotricity open session** for families will be on **Thursday 3 December**. It was planned for 26 November but was cancelled because of the education sector strike. The email gives no time; the usual Thursday session runs from 9:00 to 10:30.
-
-Sandra’s emails are “PORTES OBERTES DE PSICOMOTRICITAT”, of 16 November, and “Cancel·lació de les portes obertes de psicomotricitat”, of 12 November.
-
-The Llibres have **psychomotricity every Thursday, from 9:00 to 10:30**. Unless you hear otherwise:
+The Llibres have **psychomotricity every Thursday, from 9:00 to 10:30**.
 
 - At **9:00**, drop the children off directly **at the sports hall**, not in the classroom.
 - Remember to **put their socks on**.

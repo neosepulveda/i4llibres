@@ -135,7 +135,7 @@ test('every child in the line has two arms, reaching halfway to join hands',()=>
 // The board runs from what families have to do, nearest first, to reference and voluntary notices.
 // This follows the notices on the board today: re-sort it, and this list, when one arrives or goes.
 test('the notices run from what to do next to what is voluntary',()=>{
- const order=['psicomotricitat-comenca','proxim-dia-sense-escola','nadal-escola','voluntaris-nadal-afa','extraescolars-afa','acollida-desembre','festes-afa-sant-jordi','reunio-families-inscripcions','horari-llibres','reunio-menjador','club-catala-voluntaris','materials-infantil'];
+ const order=['proxim-dia-sense-escola','nadal-escola','voluntaris-nadal-afa','extraescolars-afa','acollida-desembre','festes-afa-sant-jordi','reunio-families-inscripcions','psicomotricitat-comenca','horari-llibres','reunio-menjador','club-catala-voluntaris','materials-infantil'];
  for(const path of ['','es/','en/']){
   const html=readFileSync(`dist/${path}index.html`,'utf8');
   assert.deepEqual(Array.from(html.matchAll(/<article class="notice [a-z]+" id="avis-([a-z0-9-]+)"/g),([,id])=>id),order,path);
@@ -217,39 +217,24 @@ test('the expired school meals meeting becomes a service reference, preserving i
  }
 });
 
-// Sandra's emails of 12 and 16 November: the strike on the 26th moved the open session to 3 December,
-// The 19 November classroom line went once that day had passed.
-test('psychomotricity leads with the open session on Thursday 3 December and keeps the Thursday instructions',()=>{
- for(const [path,title,confirmed,noTime,where,socks,leaf,when,strike] of [
-  ['','Portes obertes de psicomotricitat: dijous 3 de desembre','seran el <strong>dijous 3 de desembre</strong>','El correu no indica l’hora','al pavelló','posar-los els mitjons','Portes obertes de psicomotricitat d’I4B','dijous, 09:00–10:30 h','per la vaga del sector de l’educació'],
-  ['es/','Puertas abiertas de psicomotricidad: jueves 3 de diciembre','serán el <strong>jueves 3 de diciembre</strong>','El correo no indica la hora','en el pabellón','ponerles los calcetines','Puertas abiertas de psicomotricidad de I4B','jueves, 09:00–10:30','por la huelga del sector de la educación'],
-  ['en/','Psychomotricity open session: Thursday 3 December','on <strong>Thursday 3 December</strong>','The email gives no time','at the sports hall','put their socks on','I4B psychomotricity open session','Thursday, 09:00–10:30','because of the education sector strike'],
+// The 3 December open session has passed, so psychomotricity is back to its standing Thursday form:
+// a reference notice with no date, no event and no calendar file.
+test('psychomotricity is back to the standing Thursday instructions after the open session',()=>{
+ for(const [path,title,where,socks] of [
+  ['','Els dijous, psicomotricitat al pavelló','al pavelló','posar-los els mitjons'],
+  ['es/','Los jueves, psicomotricidad en el pabellón','en el pabellón','ponerles los calcetines'],
+  ['en/','Thursday psychomotricity at the sports hall','at the sports hall','put their socks on'],
  ]){
   const html=readFileSync(`dist/${path}index.html`,'utf8');
   const card=html.match(/<article class="notice classe" id="avis-psicomotricitat-comenca"[\s\S]*?<\/article>/)?.[0];
   assert.ok(card?.includes(title),path);
-  assert.ok(card.includes(confirmed),path);
-  assert.doesNotMatch(card,/19 de novembre|19 de noviembre|19 November/,path);
-  assert.ok(card.includes(noTime),path);
-  assert.doesNotMatch(card,/Possiblement|Posiblemente|probably/,path);
-  // Sandra's subjects stay as sent, so families can find her emails.
-  assert.ok(card.includes('PORTES OBERTES DE PSICOMOTRICITAT'),path);
-  assert.ok(card.includes('Cancel·lació de les portes obertes de psicomotricitat'),path);
   assert.ok(card.includes(where),path);
   assert.ok(card.includes(socks),path);
-  // The strike that moved it has left the board, so the notice names it without linking to it.
-  assert.ok(card.includes(strike),path);
-  assert.doesNotMatch(card,/avis-vaga-educacio/,path);
   assert.ok(card.includes('href="#avis-horari-llibres"'),path);
-  // The open session is the date: the usual Thursday session, 9:00 to 10:30 in Barcelona.
-  assert.match(card,/<p class="stamp"><time datetime="2026-12-03T09:00:00\+01:00">/);
-  const row=html.match(/<a class="upcoming-event classe" href="#avis-psicomotricitat-comenca" data-end="2026-12-03T10:30:00\+01:00"[\s\S]*?<\/a>/)?.[0];
-  assert.ok(row?.includes(leaf),path);
-  assert.ok(row.includes(when),path);
-  const ics=readFileSync(`dist/${path}calendar/psicomotricitat-comenca.ics`,'utf8').replace(/\r\n /g,'');
-  assert.match(ics,/DTSTART:20261203T080000Z/);
-  assert.match(ics,/DTEND:20261203T093000Z/);
-  assert.ok(ics.includes('SUMMARY:'+leaf),path);
+  assert.doesNotMatch(card,/3 de desembre|3 de diciembre|3 December|PORTES OBERTES/,path);
+  assert.doesNotMatch(card,/<p class="stamp">/,path);
+  assert.doesNotMatch(html,/href="#avis-psicomotricitat-comenca" data-end=/,path);
+  assert.ok(!existsSync(`dist/${path}calendar/psicomotricitat-comenca.ics`),path);
   // Its pop-up is the sports hall: wall bars, a beam, and the socks waiting on the bench.
   assert.equal((card.match(/<div class="piece"/g)||[]).length,5,path);
   assert.match(card,/<rect x="6" y="29" width="17.6" height="1.1"/,path);
@@ -257,20 +242,22 @@ test('psychomotricity leads with the open session on Thursday 3 December and kee
 });
 
 // The school's email of 27 November and its infographic: what the Llibres and their families do,
-// and the sixth grade's hamper raffle. The infographic has no photos of children, so it is published.
-test('the school Christmas notice gives the hamper products window, Jumper’s Day as its date, the infant concert and the infographic',()=>{
- for(const [path,title,products,concert,place,leaf,label] of [
-  ['','Nadal a l’escola: el programa, el Jumper’s Day i les paneres de 6è','Del dilluns 30 de novembre al dijous 10 de desembre','<strong>9.30 h a la plaça de Sant Bernat Calvó</strong>','La infografia la situa a la plaça','Jumper’s Day: jersei nadalenc a l’escola',['Recollida','d’aliments']],
-  ['es/','Navidad en la escuela: el programa, el Jumper’s Day y las cestas de 6.º','Del lunes 30 de noviembre al jueves 10 de diciembre','<strong>9:30 en la plaza de Sant Bernat Calvó</strong>','La infografía la sitúa en la plaza','Jumper’s Day: jersey navideño en la escuela',['Recogida','de alimentos']],
-  ['en/','Christmas at school: the programme, Jumper’s Day and the sixth-grade hampers','From Monday 30 November to Thursday 10 December','<strong>9:30 in Plaça de Sant Bernat Calvó</strong>','The infographic puts it in the square','Jumper’s Day: Christmas jumpers at school',['Food','collection']],
+// and the sixth grade's hamper raffle. The products window closed on 10 December, so it has gone;
+// the school's email of 10 December gives the food collection its time and its list. The infographic has no photos of children, so it is published.
+test('the school Christmas notice gives Jumper’s Day as its date with the food collection, the infant concert and the infographic',()=>{
+ for(const [path,title,food,concert,place,leaf,label] of [
+  ['','Nadal a l’escola: el programa, el Jumper’s Day i les paneres de 6è','<strong>Dimarts 15 de desembre, a les 9 h: recollida d’aliments</strong>','<strong>9.30 h a la plaça de Sant Bernat Calvó</strong>','La infografia la situa a la plaça','Jumper’s Day: jersei nadalenc a l’escola',['Recollida','d’aliments']],
+  ['es/','Navidad en la escuela: el programa, el Jumper’s Day y las cestas de 6.º','<strong>Martes 15 de diciembre, a las 9:00: recogida de alimentos</strong>','<strong>9:30 en la plaza de Sant Bernat Calvó</strong>','La infografía la sitúa en la plaza','Jumper’s Day: jersey navideño en la escuela',['Recogida','de alimentos']],
+  ['en/','Christmas at school: the programme, Jumper’s Day and the sixth-grade hampers','<strong>Tuesday 15 December, at 9:00: food collection</strong>','<strong>9:30 in Plaça de Sant Bernat Calvó</strong>','The infographic puts it in the square','Jumper’s Day: Christmas jumpers at school',['Food','collection']],
  ]){
   const html=readFileSync(`dist/${path}index.html`,'utf8');
   const card=html.match(/<article class="notice escola" id="avis-nadal-escola"[\s\S]*?<\/article>/)?.[0];
   assert.ok(card?.includes(title),path);
   // The school's subject stays as sent, so families can find the email.
   assert.ok(card.includes('NADAL A L’ESCOLA LA MAR BELLA'),path);
-  assert.ok(card.includes(products),path);
-  assert.ok(card.includes('Inma'),path);
+  assert.ok(card.includes(food),path);
+  assert.ok(card.includes('Recollida d’aliments per a les famílies més vulnerables – 15 de desembre'),path);
+  assert.doesNotMatch(card,/Inma|30 de novembre|30 de noviembre|30 November/,path);
   // The AFA's rules of 1 December: it is the AFA's raffle, open to every family, won on the ONCE's last three digits.
   const raffle={'':['l’AFA <strong>rifa dues paneres','<strong>tres últimes xifres del número premiat de l’ONCE</strong>'],'es/':['la AFA <strong>sortea dos cestas','<strong>tres últimas cifras del número premiado de la ONCE</strong>'],'en/':['the AFA is <strong>raffling two Christmas hampers','<strong>last three digits of that day’s winning ONCE number</strong>']}[path];
   for(const line of raffle) assert.ok(card.includes(line),`${path}${line}`);
@@ -299,7 +286,6 @@ test('the school Christmas notice gives the hamper products window, Jumper’s D
 // page linking to the one card, and its own calendar file; Jumper's Day stays the card's date.
 test('the school Christmas notice puts each of the infographic’s days for the Llibres on the dates page',()=>{
  const dates=[
-  ['paneres','2026-12-10','2026-12-11','Últim dia per portar productes per a les paneres de 6è','Último día para llevar productos para las cestas de 6.º','Last day to bring products for the sixth-grade hampers'],
   ['ulls','2026-12-11','2026-12-12','Ulls als arbres del voltant de l’escola','Ojos en los árboles de alrededor de la escuela','Eyes in the trees around the school'],
   ['oncle-buscall','2026-12-14','2026-12-15','Arriba l’Oncle Buscall amb els tions','Llega el Oncle Buscall con los tiós','Oncle Buscall arrives with the tions'],
   ['','2026-12-15','2026-12-16','Jumper’s Day: jersei nadalenc a l’escola','Jumper’s Day: jersey navideño en la escuela','Jumper’s Day: Christmas jumpers at school'],
@@ -324,7 +310,8 @@ test('the school Christmas notice puts each of the infographic’s days for the 
   const blocks=Array.from(card.matchAll(/<section class="calendar-date">([\s\S]*?)<\/section>/g),([,block])=>block);
   assert.equal(blocks.length,dates.length,path);
   blocks.forEach((block,index)=>assert.ok(block.includes(`<h4>${dates[index][column]}</h4>`),`${path}${index}`));
-  assert.ok(blocks[5].includes(`<p>${concert}</p>`),path);
+  assert.ok(blocks[4].includes(`<p>${concert}</p>`),path);
+  assert.ok(!existsSync(`dist/${path}calendar/nadal-escola/paneres.ics`),path);
   for(const [id,start,,...titles] of dates){
    const file=id ? `nadal-escola/${id}` : 'nadal-escola';
    const ics=readFileSync(`dist/${path}calendar/${file}.ics`,'utf8').replace(/\r\n /g,'');
@@ -485,27 +472,32 @@ test('the dates page links to the menus, kept in a pocket inside the back cover'
  }
 });
 
-test('the next days without school are 7 and 8 December, a school closure and then a public holiday',()=>{
- for(const [path,title,closure,holiday,when,stamp,ticket] of [
-  ['','Dies sense escola: lliure disposició i dia festiu','dia de lliure disposició','festiu estatal','dilluns i dimarts, tot el dia','dl 7 – dt 8 des, tot el dia','Tot el dia, dilluns 7 – dimarts 8 de desembre'],
-  ['es/','Días sin colegio: libre disposición y día festivo','día de libre disposición','festivo nacional','lunes y martes, todo el día','lun 7 – mar 8 dic, todo el día','Todo el día, lunes 7 – martes 8 de diciembre'],
-  ['en/','School closure day and public holiday','school closure day','national public holiday','Monday and Tuesday, all day','Mon 7 – Tue 8 Dec, all day','All day, Monday 7 – Tuesday 8 December'],
+// After 7 and 8 December, the next days without school are the Christmas holidays, from the
+// school's official calendar: 22 December to 7 January, both included.
+test('the next days without school are the Christmas holidays, 22 December to 7 January',()=>{
+ for(const [path,title,back,when,stamp,ticket] of [
+  ['','Vacances de Nadal','tornen a l’escola el divendres 8 de gener','dimarts – dijous 7 de gener, tot el dia','dt 22 des – dj 7 gen, tot el dia','Tot el dia, dimarts 22 de desembre – dijous 7 de gener'],
+  ['es/','Vacaciones de Navidad','vuelven a la escuela el viernes 8 de enero','martes – jueves 7 de enero, todo el día','mar 22 dic – jue 7 ene, todo el día','Todo el día, martes 22 de diciembre – jueves 7 de enero'],
+  ['en/','Christmas holidays','go back to school on Friday 8 January','Tuesday – Thursday 7 January, all day','Tue 22 Dec – Thu 7 Jan, all day','All day, Tuesday 22 December – Thursday 7 January'],
  ]){
   const html=readFileSync(`dist/${path}index.html`,'utf8');
   const card=html.match(/<article class="notice escola" id="avis-proxim-dia-sense-escola"[\s\S]*?<\/article>/)?.[0];
-  assert.ok(card?.includes(closure),path);
-  assert.ok(card.includes(holiday),path);
-  assert.doesNotMatch(card,/2 de novembre|2 de noviembre|2 November/);
-  assert.ok(card.includes(`<time datetime="2026-12-07">${stamp}</time>`),path);
+  assert.ok(card?.includes(title),path);
+  assert.ok(card.includes(back),path);
+  assert.doesNotMatch(card,/7 i dimarts 8|7 y el martes 8|7 and Tuesday 8/,path);
+  assert.ok(card.includes('href="#avis-acollida-desembre"'),path);
+  assert.ok(card.includes('href="#avis-nadal-escola"'),path);
+  assert.ok(card.includes(`<time datetime="2026-12-22">${stamp}</time>`),path);
   assert.ok(card.includes(ticket),path);
-  const row=html.match(/<a class="upcoming-event escola" href="#avis-proxim-dia-sense-escola" data-end="2026-12-09"[\s\S]*?<\/a>/)?.[0];
+  // The dates page names the last day, so a fortnight is not read as three days.
+  const row=html.match(/<a class="upcoming-event escola" href="#avis-proxim-dia-sense-escola" data-end="2027-01-08"[\s\S]*?<\/a>/)?.[0];
   assert.ok(row?.includes(when),path);
   const ics=readFileSync(`dist/${path}calendar/proxim-dia-sense-escola.ics`,'utf8').replace(/\r\n /g,'');
-  assert.match(ics,/DTSTART;VALUE=DATE:20261207/);
-  assert.match(ics,/DTEND;VALUE=DATE:20261209/);
+  assert.match(ics,/DTSTART;VALUE=DATE:20261222/);
+  assert.match(ics,/DTEND;VALUE=DATE:20270108/);
   assert.ok(ics.includes('SUMMARY:'+title),path);
-  // The calendar leaves hung on the closed gate show the two days.
-  assert.deepEqual(Array.from(card.matchAll(/font-size:6px;fill:var\(--black\)">(\d+)<\/text>/g),([,day])=>day),['7','8'],path);
+  // The calendar leaves hung on the closed gate show the first and last days.
+  assert.deepEqual(Array.from(card.matchAll(/font-size:6px;fill:var\(--black\)">(\d+)<\/text>/g),([,day])=>day),['22','7'],path);
  }
 });
 

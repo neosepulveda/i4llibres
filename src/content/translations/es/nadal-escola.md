@@ -1,6 +1,6 @@
 ---
 title: "Navidad en la escuela: el programa, el Jumper’s Day y las cestas de 6.º"
-description: "Del 30 de noviembre al 10 de diciembre podéis llevar productos para las cestas de Navidad de 6.º, y el martes 15 de diciembre, el Jumper’s Day, los niños van a la escuela con un jersey navideño."
+description: "El martes 15 de diciembre, el Jumper’s Day, los niños van a la escuela con un jersey navideño, y a las 9:00 hay la recogida de alimentos en la entrada de la escuela."
 note: "El programa de Navidad y las cestas"
 images:
   - title: "Programa de Navidad de la escuela"
@@ -8,11 +8,8 @@ images:
 event:
   title: "Jumper’s Day: jersey navideño en la escuela"
   location: "Escola La Mar Bella"
-  description: "Toda la comunidad educativa va a la escuela con un jersey de temática navideña. El programa también pone ese día la recogida de alimentos para la Parroquia Sagrat Cor, con las cajas en la entrada de la escuela."
+  description: "Toda la comunidad educativa va a la escuela con un jersey de temática navideña. A las 9:00, en la entrada de la escuela, hay la recogida de alimentos no perecederos para la Parroquia del Sagrat Cor."
 moreEvents:
-  - title: "Último día para llevar productos para las cestas de 6.º"
-    location: "Escola La Mar Bella"
-    description: "Llevad los productos para las cestas de Navidad de 6.º a Inma, la conserje. Se pueden llevar desde el 30 de noviembre."
   - title: "Ojos en los árboles de alrededor de la escuela"
     location: "Escola La Mar Bella"
     description: "Estad atentos a los árboles de alrededor de la escuela, por si aparecen ojos. Si los veis, avisad enseguida a la escuela: tendrá que ponerse en contacto con el Oncle Buscall."
@@ -36,8 +33,8 @@ La escuela ha enviado el programa de Navidad en el correo **«NADAL A L'ESCOLA L
 
 **Qué hay que hacer**
 
-- **Del lunes 30 de noviembre al jueves 10 de diciembre:** podéis llevar **productos para las cestas de Navidad** a **Inma, la conserje**.
-- **Martes 15 de diciembre, Jumper’s Day:** los niños van a la escuela con un **jersey navideño**, como toda la comunidad educativa. El programa también pone ese día la **recogida de alimentos** para la Parroquia Sagrat Cor: las cajas están en la entrada de la escuela.
+- **Martes 15 de diciembre, Jumper’s Day:** los niños van a la escuela con un **jersey navideño**, como toda la comunidad educativa.
+- **Martes 15 de diciembre, a las 9:00: recogida de alimentos** para la Parroquia del Sagrat Cor, que los hará llegar a las familias más vulnerables del barrio. Dejadlos en la **entrada de la escuela**, donde habrá maestros para clasificarlos. La escuela pide **alimentos no perecederos**: legumbres, verduras, pescado o carne en conserva, arroz y pasta, leche y bebidas vegetales enriquecidas, aceite en botellas pequeñas o medianas, frutos secos, fruta deshidratada, pan seco, biscotes, picos y caldo en brik. Mejor evitar galletas, bollería y dulces, cereales azucarados, platos preparados con mucha sal o grasa y refrescos. Lo explica el correo **«Recollida d’aliments per a les famílies més vulnerables – 15 de desembre»**, del 10 de diciembre.
 - **Viernes 8 de enero**, el primer día de clase después de las vacaciones: los niños pueden llevar un **juguete de Reyes** para compartir con sus compañeros.
 
 **El programa de Navidad**
@@ -51,6 +48,6 @@ La escuela ha enviado el programa de Navidad en el correo **«NADAL A L'ESCOLA L
 
 **Las cestas de 6.º**
 
-Como cada año, la AFA **sortea dos cestas de Navidad**, hechas con los productos que traen las familias de toda la escuela. Los alumnos de sexto venden los números a la **salida de la tarde, a las 16:30**, desde el 27 de noviembre, y cualquier familia puede comprarlos. Lo que recauden irá a la fiesta de despedida que harán a final de curso. Las cestas están expuestas en la escuela.
+Como cada año, la AFA **sortea dos cestas de Navidad**, hechas con los productos que han traído las familias de toda la escuela. Los alumnos de sexto venden los números a la **salida de la tarde, a las 16:30**, desde el 27 de noviembre, y cualquier familia puede comprarlos. Lo que recauden irá a la fiesta de despedida que harán a final de curso. Las cestas están expuestas en la escuela.
 
 Los **sorteos son el lunes 14 y el martes 15 de diciembre**. Gana la papeleta que coincide con las **tres últimas cifras del número premiado de la ONCE** de ese día: el del lunes para la primera cesta y el del martes para la segunda. Las papeletas rotas o enmendadas no valen. Si el viernes 18 de diciembre a las 16:30 no ha aparecido nadie con un número ganador, el premio pasa a los números posteriores más cercanos, según la combinación de la ONCE, que se presenten en la escuela hasta el **21 de diciembre a las 16:30**.

@@ -1,6 +1,6 @@
 ---
 title: "Nadal a l’escola: el programa, el Jumper’s Day i les paneres de 6è"
-description: "Del 30 de novembre al 10 de desembre podeu portar productes per a les paneres de Nadal de 6è, i el dimarts 15 de desembre, el Jumper’s Day, els infants van a l’escola amb un jersei nadalenc."
+description: "El dimarts 15 de desembre, el Jumper’s Day, els infants van a l’escola amb un jersei nadalenc, i a les 9 h hi ha la recollida d’aliments a l’entrada de l’escola."
 category: escola
 scene: christmas
 date: "2026-12-15"
@@ -16,15 +16,8 @@ event:
   start: "2026-12-15"
   end: "2026-12-16"
   location: "Escola La Mar Bella"
-  description: "Tota la comunitat educativa va a l’escola amb un jersei de temàtica nadalenca. El programa també posa aquell dia la recollida d’aliments per a la Parròquia Sagrat Cor, amb les caixes a l’entrada de l’escola."
+  description: "Tota la comunitat educativa va a l’escola amb un jersei de temàtica nadalenca. A les 9 h, a l’entrada de l’escola, hi ha la recollida d’aliments no peribles per a la Parròquia del Sagrat Cor."
 moreEvents:
-  - id: paneres
-    allDay: true
-    title: "Últim dia per portar productes per a les paneres de 6è"
-    start: "2026-12-10"
-    end: "2026-12-11"
-    location: "Escola La Mar Bella"
-    description: "Porteu els productes per a les paneres de Nadal de 6è a la Inma, la conserge. Es poden portar des del 30 de novembre."
   - id: ulls
     allDay: true
     title: "Ulls als arbres del voltant de l’escola"
@@ -71,8 +64,8 @@ L’escola ha enviat el programa de Nadal al correu **«NADAL A L'ESCOLA LA MAR 
 
 **Què cal fer**
 
-- **Del dilluns 30 de novembre al dijous 10 de desembre:** podeu portar **productes per a les paneres de Nadal** a la **Inma, la conserge**.
-- **Dimarts 15 de desembre, Jumper’s Day:** els infants van a l’escola amb un **jersei nadalenc**, com tota la comunitat educativa. El programa també posa aquell dia la **recollida d’aliments** per a la Parròquia Sagrat Cor: les caixes són a l’entrada de l’escola.
+- **Dimarts 15 de desembre, Jumper’s Day:** els infants van a l’escola amb un **jersei nadalenc**, com tota la comunitat educativa.
+- **Dimarts 15 de desembre, a les 9 h: recollida d’aliments** per a la Parròquia del Sagrat Cor, que els farà arribar a les famílies més vulnerables del barri. Deixeu-los a l’**entrada de l’escola**, on hi haurà mestres per classificar-los. L’escola demana **aliments no peribles**: llegums, verdures, peix o carn en conserva, arròs i pasta, llet i begudes vegetals enriquides, oli en ampolles petites o mitjanes, fruits secs, fruita deshidratada, pa sec, biscotes, colines i brou en tetrabric. Millor evitar galetes, brioixeria i dolços, cereals ensucrats, plats preparats amb molta sal o greix i refrescos. Ho explica el correu **«Recollida d’aliments per a les famílies més vulnerables – 15 de desembre»**, del 10 de desembre.
 - **Divendres 8 de gener**, el primer dia de classe després de les vacances: els infants poden portar una **joguina de Reis** per compartir amb els companys.
 
 **El programa de Nadal**
@@ -86,6 +79,6 @@ L’escola ha enviat el programa de Nadal al correu **«NADAL A L'ESCOLA LA MAR 
 
 **Les paneres de 6è**
 
-Com cada any, l’AFA **rifa dues paneres de Nadal**, fetes amb els productes que porten les famílies de tota l’escola. Els alumnes de sisè venen els números a la **sortida de la tarda, a les 16.30 h**, des del 27 de novembre, i qualsevol família en pot comprar. El que recaptin anirà a la festa de comiat que faran a final de curs. Les paneres estan exposades a l’escola.
+Com cada any, l’AFA **rifa dues paneres de Nadal**, fetes amb els productes que han portat les famílies de tota l’escola. Els alumnes de sisè venen els números a la **sortida de la tarda, a les 16.30 h**, des del 27 de novembre, i qualsevol família en pot comprar. El que recaptin anirà a la festa de comiat que faran a final de curs. Les paneres estan exposades a l’escola.
 
 Els **sortejos són el dilluns 14 i el dimarts 15 de desembre**. Guanya la papereta que coincideix amb les **tres últimes xifres del número premiat de l’ONCE** d’aquell dia: el del dilluns per a la primera panera i el del dimarts per a la segona. Les paperetes esquinçades o esmenades no valen. Si el divendres 18 de desembre a les 16.30 h no ha aparegut ningú amb un número guanyador, el premi passa als números posteriors més propers, segons la combinació de l’ONCE, que es presentin a l’escola fins al **21 de desembre a les 16.30 h**.
