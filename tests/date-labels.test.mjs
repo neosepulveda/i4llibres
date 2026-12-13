@@ -55,6 +55,13 @@ test('an all-day event over several days names its first and last day',()=>{
  assert.equal(dayAndTime(bridge,'ca'),'divendres – dilluns, tot el dia');
  assert.equal(stampLabel(bridge,'en'),'Fri 30 Oct – Mon 2 Nov, all day');
  assert.equal(ticketLabel(bridge,'es'),'Todo el día, viernes 30 de octubre – lunes 2 de noviembre');
+ // A week or more repeats weekdays, so the line names the last day's date: the Christmas holidays.
+ const christmas={...closure,start:'2026-12-22',end:'2027-01-08'};
+ assert.equal(dayAndTime(christmas,'ca'),'dimarts – dijous 7 de gener, tot el dia');
+ assert.equal(dayAndTime(christmas,'es'),'martes – jueves 7 de enero, todo el día');
+ assert.equal(dayAndTime(christmas,'en'),'Tuesday – Thursday 7 January, all day');
+ // Exactly a week is ambiguous too.
+ assert.equal(dayAndTime({...closure,start:'2027-03-22',end:'2027-03-30'},'ca'),'dilluns – dilluns 29 de març, tot el dia');
 });
 
 test('the menus link names its months with the right preposition, and the pocket prints the month',()=>{

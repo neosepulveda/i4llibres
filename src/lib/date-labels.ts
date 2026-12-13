@@ -26,13 +26,15 @@ export function leaf(event: CalendarEvent, language: Language) {
 /** "5 d’octubre": the full date for screen readers, since the leaf is decorative. */
 export const fullDate = (value: string, language: Language) => format(value, language, { day:'numeric', month:'long' });
 /** "dilluns, 17:00–18:00 h": the line under a date's title, which never repeats the date. Two days
- * read as a pair, "dilluns i dimarts", and a longer run as a span, "divendres – dilluns". */
+ * read as a pair, "dilluns i dimarts", and a longer run as a span, "divendres – dilluns". From a
+ * week on the weekdays repeat, so the span names its last day: "dimarts – dijous 7 de gener". */
 export function dayAndTime(event: CalendarEvent, language: Language) {
   const time = event.allDay ? messages[language].allDay.toLowerCase() : eventTimeLabel(event, language);
   const last = lastDay(event);
+  const span = last ? (Date.parse(last) - Date.parse(event.start)) / 864e5 : 0;
   const days = !last ? weekday(event.start, language)
-    : Date.parse(last) - Date.parse(event.start) === 864e5 ? new Intl.ListFormat(language, { type:'conjunction' }).format([weekday(event.start, language), weekday(last, language)])
-    : `${weekday(event.start, language)} – ${weekday(last, language)}`;
+    : span === 1 ? new Intl.ListFormat(language, { type:'conjunction' }).format([weekday(event.start, language), weekday(last, language)])
+    : `${weekday(event.start, language)} – ${weekday(last, language)}${span >= 7 ? ' ' + fullDate(last, language) : ''}`;
   return `${days}, ${time}`;
 }
 /** "dl 5 oct, 17:00 h": the stamp on a notice card; "dl 7 – dt 8 des" over two days. */
