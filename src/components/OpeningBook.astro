@@ -89,18 +89,42 @@ const tableLeaves = season === 'autumn' ? ['table-leaf one', 'table-leaf two', '
   }
   const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
   const openPosition = () => { const box = opening.getBoundingClientRect(); return scrollY + box.top + (box.height - innerHeight) * (OPEN + 1) / 2; };
+  // The book opens with a glide of our own rather than the browser's smooth scroll, so that showing
+  // every date can stop it dead: Chrome carries an unfinished smooth scroll on past an instant one,
+  // and the released book would jump by however far it still had to go.
+  let glide = 0;
+  function glideTo(top: number) {
+    stopGlide();
+    const from = scrollY, distance = top - from, start = performance.now();
+    let last = from;
+    const duration = clamp(300 + Math.abs(distance) * .3, 300, 800);
+    const step = (now: number) => {
+      // Anything else that moved the page, such as a link to a notice, takes over from the glide.
+      if (Math.abs(scrollY - last) > 1) return stopGlide();
+      const time = clamp((now - start) / duration);
+      scrollTo({ top: from + distance * (time < .5 ? 4 * time ** 3 : 1 - (-2 * time + 2) ** 3 / 2), behavior: 'instant' });
+      last = scrollY;
+      glide = time < 1 ? requestAnimationFrame(step) : 0;
+    };
+    glide = requestAnimationFrame(step);
+  }
+  function stopGlide() { cancelAnimationFrame(glide); glide = 0; }
   if (motion) {
     measure();
     update();
     addEventListener('scroll', schedule, { passive: true });
     addEventListener('resize', () => { measure(); schedule(); }, { passive: true });
-    openButton.addEventListener('click', () => scrollTo({ top: openPosition(), behavior: 'smooth' }));
+    openButton.addEventListener('click', () => glideTo(openPosition()));
+    // Like the browser's own smooth scroll, the glide gives way to the reader: to their own scrolling,
+    // and to any tap, which comes before the open button's own click starts a glide.
+    for (const type of ['wheel', 'touchstart']) addEventListener(type, stopGlide, { passive: true });
+    addEventListener('click', stopGlide, { capture: true });
     opening.querySelector('.to-notices')!.addEventListener('click', event => {
       event.preventDefault();
       document.getElementById('avisos')!.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     // Tabbing into the dates opens the book, so a focused link is never under the cover.
-    page.addEventListener('focusin', () => { if (progress < OPEN && !released()) scrollTo({ top: openPosition(), behavior: 'smooth' }); });
+    page.addEventListener('focusin', () => { if (progress < OPEN && !released()) glideTo(openPosition()); });
   }
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => location.reload());
 
@@ -115,6 +139,7 @@ const tableLeaves = season === 'autumn' ? ['table-leaf one', 'table-leaf two', '
   function release(on: boolean) {
     if (!motion || on === released()) return;
     if (on) {
+      stopGlide();
       turn(1);
       const before = book.getBoundingClientRect().top;
       opening.style.setProperty('--released-top', `${before - stage.getBoundingClientRect().top}px`);

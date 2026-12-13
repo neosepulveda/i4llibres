@@ -259,6 +259,35 @@ test('dates that do not fit wait behind a link, and the open book grows to show 
  await expect(page.locator('.opening')).not.toHaveClass(/released/);
 });
 
+test('showing every date while the book is still gliding open holds the book where it is',async({page})=>{
+ // A busy machine, where the page runs slower than the browser's own scrolling.
+ await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate',{rate:6});
+ await page.clock.install({time:new Date('2026-09-26T10:00:00Z')});
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('http://127.0.0.1:4323');
+ await page.evaluate(()=>{
+  const list=document.querySelector('.upcoming-list')!;
+  for(let index=0;index<5;index++) list.append(list.lastElementChild!.cloneNode(true));
+  document.getElementById('dates')!.dispatchEvent(new Event('dates-change'));
+ });
+ await page.getByRole('button',{name:'Obre el llibre'}).click();
+ // The cover is fully open before the scroll that opens it has come to rest.
+ await expect.poll(()=>page.locator('.book').evaluate(book=>(book as HTMLElement).style.getPropertyValue('--turn'))).toBe('-178.00deg');
+ const {gliding,before}=await page.evaluate(()=>{
+  const start=scrollY,book=document.querySelector('.book')!;
+  return new Promise<{gliding:boolean,before:number}>(resolve=>requestAnimationFrame(()=>{
+   const before=book.getBoundingClientRect().top;
+   document.querySelector<HTMLButtonElement>('.more-dates')!.click();
+   resolve({gliding:scrollY!==start,before});
+  }));
+ });
+ expect(gliding).toBe(true);
+ await expect(page.locator('.opening')).toHaveClass(/released/);
+ // Wait out what would have been left of the glide.
+ await page.waitForTimeout(800);
+ expect(Math.abs((await page.locator('.book').boundingBox())!.y-before)).toBeLessThan(1);
+});
+
 test('with reduced motion the cover and every date simply sit on the page',async({page})=>{
  await page.clock.install({time:new Date('2026-09-26T10:00:00Z')});
  await page.emulateMedia({reducedMotion:'reduce'});
