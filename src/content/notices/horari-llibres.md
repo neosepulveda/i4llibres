@@ -1,7 +1,7 @@
 ---
 title: "Què fem cada dia? L’horari dels Llibres"
 description: "Biblioteca, anglès, psicomotricitat, música i consciència fonològica. Els tallers, els dimarts a la tarda i els divendres al matí, començaran al novembre."
-order: 90
+order: 100
 category: classe
 scene: timetable
 expanded: true

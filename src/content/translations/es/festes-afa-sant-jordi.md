@@ -7,7 +7,7 @@ La AFA ha enviado una infografía con la fiesta que organiza cada curso en 2026�
 
 **Sant Jordi, el 16 de abril: I3 e I4.** Las familias de I4 vuelven a organizar Sant Jordi, ahora en equipo con las de I3, para poder transmitir lo que aprendieron el curso pasado. Algunas ideas de la infografía: una representación teatral, una versión de la leyenda, títeres, cuentacuentos, talleres y juegos.
 
-**Carnaval, el 5 de febrero: 3.º y 4.º, con todos los cursos.** Cada clase tiene que tener **al menos un representante** que vaya a las reuniones de preparación y montaje, de diciembre y enero en adelante. Antes de Navidad se creará la comisión con los representantes de cada clase. Los disfraces se elegirán en una votación abierta a todas las familias.
+**Carnaval, el 5 de febrero: 3.º y 4.º, con todos los cursos.** Cada clase tiene que tener **al menos un representante** que vaya a las reuniones de preparación y montaje, de diciembre y enero en adelante. Antes de Navidad se creará la comisión con los representantes de cada clase. El tema ya está elegido, una colmena, y los disfraces se piden en el formulario de la AFA: lo encontraréis en el [aviso de Carnaval](#avis-carnestoltes-disfresses).
 
 **Las demás fiestas:**
 

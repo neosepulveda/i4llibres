@@ -7,7 +7,7 @@ The AFA has sent an infographic showing which festival each year group organises
 
 **Sant Jordi, on 16 April: I3 and I4.** I4 families organise Sant Jordi again, this time as a team with I3 families, so they can pass on what they learned last year. Some ideas from the infographic: a play, a version of the legend, puppets, storytelling, workshops and games.
 
-**Carnival, on 5 February: years 3 and 4, with every year group.** Each class needs **at least one representative** to go to the preparation and set-up meetings, from December and January onwards. Before Christmas, a committee will be formed with each class’s representatives. The costumes will be chosen in a vote open to every family.
+**Carnival, on 5 February: years 3 and 4, with every year group.** Each class needs **at least one representative** to go to the preparation and set-up meetings, from December and January onwards. Before Christmas, a committee will be formed with each class’s representatives. The theme has been chosen, a beehive, and costumes are ordered on the AFA’s form: see the [Carnival notice](#avis-carnestoltes-disfresses).
 
 **The other festivals:**
 

@@ -135,7 +135,7 @@ test('every child in the line has two arms, reaching halfway to join hands',()=>
 // The board runs from what families have to do, nearest first, to reference and voluntary notices.
 // This follows the notices on the board today: re-sort it, and this list, when one arrives or goes.
 test('the notices run from what to do next to what is voluntary',()=>{
- const order=['proxim-dia-sense-escola','nadal-escola','voluntaris-nadal-afa','extraescolars-afa','acollida-desembre','festes-afa-sant-jordi','reunio-families-inscripcions','psicomotricitat-comenca','horari-llibres','reunio-menjador','club-catala-voluntaris'];
+ const order=['psicomotricitat-comenca','proxim-dia-sense-escola','nadal-escola','voluntaris-nadal-afa','extraescolars-afa','acollida-desembre','carnestoltes-disfresses','festes-afa-sant-jordi','reunio-families-inscripcions','horari-llibres','reunio-menjador','club-catala-voluntaris'];
  for(const path of ['','es/','en/']){
   const html=readFileSync(`dist/${path}index.html`,'utf8');
   assert.deepEqual(Array.from(html.matchAll(/<article class="notice [a-z]+" id="avis-([a-z0-9-]+)"/g),([,id])=>id),order,path);
@@ -215,22 +215,27 @@ test('the expired school meals meeting becomes a service reference, preserving i
  }
 });
 
-// The 3 December open session has passed, so psychomotricity is back to its standing Thursday form:
-// a reference notice with no date, no event and no calendar file.
-test('psychomotricity is back to the standing Thursday instructions after the open session',()=>{
- for(const [path,title,where,socks] of [
-  ['','Els dijous, psicomotricitat al pavelló','al pavelló','posar-los els mitjons'],
-  ['es/','Los jueves, psicomotricidad en el pabellón','en el pabellón','ponerles los calcetines'],
-  ['en/','Thursday psychomotricity at the sports hall','at the sports hall','put their socks on'],
+// Sandra's email of 16 December: no session on Thursday 17 December, so for that week psychomotricity
+// leads the board with the day off and the first Thursday back after the holidays, 14 January, above
+// its standing instructions. After 17 December it returns to its standing Thursday form, under the
+// families' meeting notice. A day without a session is not a date to add to a calendar.
+test('psychomotricity says there is no session on 17 December and when it is back, above the standing Thursday instructions',()=>{
+ for(const [path,title,back,where,socks] of [
+  ['','Dijous 17 de desembre no hi ha psicomotricitat','torna el **dijous 14 de gener**','al pavelló','posar-los els mitjons'],
+  ['es/','Jueves 17 de diciembre no hay psicomotricidad','vuelve el **jueves 14 de enero**','en el pabellón','ponerles los calcetines'],
+  ['en/','No psychomotricity on Thursday 17 December','back on **Thursday 14 January**','at the sports hall','put their socks on'],
  ]){
   const html=readFileSync(`dist/${path}index.html`,'utf8');
   const card=html.match(/<article class="notice classe" id="avis-psicomotricitat-comenca"[\s\S]*?<\/article>/)?.[0];
   assert.ok(card?.includes(title),path);
+  assert.ok(card.includes(back.replace(/\*\*(.+)\*\*/,'<strong>$1</strong>')),path);
+  assert.ok(card.includes('NO SESSIÓ DE PSICOMOTRICITAT'),path);
   assert.ok(card.includes(where),path);
   assert.ok(card.includes(socks),path);
   assert.ok(card.includes('href="#avis-horari-llibres"'),path);
   assert.doesNotMatch(card,/3 de desembre|3 de diciembre|3 December|PORTES OBERTES/,path);
-  assert.doesNotMatch(card,/<p class="stamp">/,path);
+  // The card's stamp names the day without a session; nothing goes on the dates page.
+  assert.match(card,/<p class="stamp"><time datetime="2026-12-17">/,path);
   assert.doesNotMatch(html,/href="#avis-psicomotricitat-comenca" data-end=/,path);
   assert.ok(!existsSync(`dist/${path}calendar/psicomotricitat-comenca.ics`),path);
   // Its pop-up is the sports hall: wall bars, a beam, and the socks waiting on the bench.
@@ -371,6 +376,10 @@ test('the AFA festivals notice gives I4 Sant Jordi with I3, asks for a Carnival 
   assert.ok(card.includes(carnival),path);
   assert.ok(card.includes('INFORMACIÓ FESTES AFA ESCOLA LA MAR BELLA'),path);
   assert.ok(card.includes('<a href="mailto:festes.lamarbellaampa@gmail.com">'),path);
+  // The costumes are no longer to be voted on: the AFA has chosen the beehive, so the Carnival
+  // line sends families to its own notice and the form there.
+  assert.ok(card.includes('href="#avis-carnestoltes-disfresses"'),path);
+  assert.doesNotMatch(card,/votació|votación|a vote/,path);
   // The infographic has photos of children, so it stays off this public page.
   assert.doesNotMatch(card,/FESTES LA MAR BELLA|\.pdf"|class="stamp"|calendar-actions/,path);
   // Its pop-up is a puppet theatre with the saint's name over the stage, books and roses beside it.
@@ -379,6 +388,36 @@ test('the AFA festivals notice gives I4 Sant Jordi with I3, asks for a Carnival 
   assert.ok(card.includes('>Sant Jordi</text>'),path);
   assert.doesNotMatch(html,/<a class="upcoming-event[^>]*href="#avis-festes-afa-sant-jordi"/);
   assert.equal(existsSync(`dist/${path}calendar/festes-afa-sant-jordi.ics`),false,path);
+ }
+});
+
+// The AFA's email of 15 December: Carnival is a beehive, and families choose a bee, flower or
+// beekeeper costume on the AFA's form, at 5 euros a person paid after Christmas. The email, its
+// PDF and the form give no deadline, so the notice says so and adds nothing to the calendar.
+test('the Carnival notice sends families to the AFA form for a bee, flower or beekeeper costume, at 5 euros paid after Christmas',()=>{
+ for(const [path,title,options,price,noDeadline,placard] of [
+  ['','Carnestoltes: trieu la disfressa d’abella, de flor o d’apicultor',['<strong>Abella</strong>','<strong>Flor</strong>','<strong>Apicultor o apicultora</strong>'],'<strong>Costa 5 € per persona</strong>','El correu no dona cap data límit.',['Cuidem','les','abelles!']],
+  ['es/','Carnaval: elegid el disfraz de abeja, de flor o de apicultor',['<strong>Abeja</strong>','<strong>Flor</strong>','<strong>Apicultor o apicultora</strong>'],'<strong>Cuesta 5 € por persona</strong>','El correo no da ninguna fecha límite.',['¡Cuidemos','las','abejas!']],
+  ['en/','Carnival: choose a bee, flower or beekeeper costume',['<strong>Bee</strong>','<strong>Flower</strong>','<strong>Beekeeper</strong>'],'<strong>It costs €5 per person</strong>','The email gives no deadline.',['Save','the','bees!']],
+ ]){
+  const html=readFileSync(`dist/${path}index.html`,'utf8');
+  const card=html.match(/<article class="notice afa" id="avis-carnestoltes-disfresses"[\s\S]*?<\/article>/)?.[0];
+  assert.ok(card?.includes(title),path);
+  for(const option of options) assert.ok(card.includes(option),`${path}${option}`);
+  assert.ok(card.includes(price),path);
+  assert.ok(card.includes(noDeadline),path);
+  assert.ok(card.includes('Fwd: Carnestoltes 2026 Escola La Mar Bella'),path);
+  assert.match(card,/<a href="https:\/\/forms\.gle\/u4emEnHAF9CdenNa6" target="_blank" rel="noopener noreferrer">/,path);
+  assert.ok(card.includes('href="#avis-festes-afa-sant-jordi"'),path);
+  // The flyer and the PDF of costume ideas show children, so neither is published.
+  assert.doesNotMatch(card,/<img|\.pdf"|\.png"|class="stamp"|calendar-actions/,path);
+  assert.doesNotMatch(html,/<a class="upcoming-event[^>]*href="#avis-carnestoltes-disfresses"/,path);
+  assert.equal(existsSync(`dist/${path}calendar/carnestoltes-disfresses.ics`),false,path);
+  // Its pop-up is the parade: the honeycomb float under a translated placard, the drummer and the
+  // flower child, and the beekeeper with a child bee.
+  assert.equal((card.match(/<div class="piece"/g)||[]).length,5,path);
+  for(const line of placard) assert.ok(card.includes(`>${line}</tspan>`),`${path}${line}`);
+  assert.match(card,/<polygon points="20\.6,16\.7 [^"]*" style="fill:var\(--cardboard\)"/,path);
  }
 });
 
